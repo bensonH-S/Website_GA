@@ -34,63 +34,136 @@
 
 /* === typography-responsive.css === */
 /*
- * Tipografia em camadas (estilo MUI xs / md / lg / xl)
- * Teto global em todos os breakpoints — dev e produção com os mesmos limites.
- * lg 1280–1535 → desktop
- * md 1024–1279 → notebook
+ * Tipografia fluida por breakpoint (MUI-style)
+ * xl 1536+     → monitores grandes (14"–24", escala com vw)
+ * lg 1280–1535 → notebook 13"/14" e desktop compacto
+ * md 1024–1279 → notebook menor
  * sm 768–1023  → tablet
- * xs ≤767      → mobile (overrides.css)
+ * xs ≤767      → mobile
  */
 #root {
-  --hero-h1: clamp(1.9rem, 1.15rem + 1.55vw, 2.85rem);
-  --section-display: clamp(1.7rem, 1rem + 1.35vw, 2.5rem);
-  --section-h2: clamp(1.5rem, 0.9rem + 1.1vw, 2.15rem);
-  --section-h3: clamp(1.25rem, 0.75rem + 0.65vw, 1.65rem);
-  --stat-number: clamp(1.45rem, 0.85rem + 0.85vw, 2rem);
-  --text-lg-size: 1.0625rem;
-  --text-body: 0.9375rem;
+  --hero-h1: clamp(2rem, 1.15rem + 2.1vw, 3.75rem);
+  --section-display: clamp(1.75rem, 0.95rem + 1.75vw, 3.25rem);
+  --section-h2: clamp(1.5rem, 0.8rem + 1.2vw, 2.5rem);
+  --section-h3: clamp(1.2rem, 0.65rem + 0.75vw, 1.85rem);
+  --stat-number: clamp(1.5rem, 0.85rem + 1vw, 2.5rem);
+  --text-lg-size: clamp(1rem, 0.92rem + 0.15vw, 1.125rem);
+  --text-body: clamp(0.9375rem, 0.88rem + 0.1vw, 1.0625rem);
+  --btn-cta: clamp(0.75rem, 0.68rem + 0.12vw, 0.875rem);
 }
 
 @media (max-width: 1535px) {
   #root {
-    --hero-h1: clamp(1.9rem, 1.15rem + 1.55vw, 2.85rem);
-    --section-display: clamp(1.7rem, 1rem + 1.35vw, 2.5rem);
-    --section-h2: clamp(1.5rem, 0.9rem + 1.1vw, 2.15rem);
-    --section-h3: clamp(1.25rem, 0.75rem + 0.65vw, 1.65rem);
-    --stat-number: clamp(1.45rem, 0.85rem + 0.85vw, 2rem);
-    --text-lg-size: 1.0625rem;
-    --text-body: 0.9375rem;
+    --hero-h1: clamp(1.65rem, 0.88rem + 1.22vw, 2.35rem);
+    --section-display: clamp(1.42rem, 0.74rem + 1.05vw, 2rem);
+    --section-h2: clamp(1.25rem, 0.62rem + 0.85vw, 1.68rem);
+    --section-h3: clamp(1.08rem, 0.52rem + 0.5vw, 1.32rem);
+    --stat-number: clamp(1.1rem, 0.58rem + 0.6vw, 1.5rem);
+    --text-lg-size: 0.9375rem;
+    --text-body: 0.875rem;
+    --btn-cta: 0.75rem;
   }
 }
 
 @media (max-width: 1279px) {
   #root {
-    --hero-h1: clamp(1.55rem, 0.85rem + 1.45vw, 2.15rem);
-    --section-display: clamp(1.45rem, 0.75rem + 1.2vw, 2rem);
-    --section-h2: clamp(1.3rem, 0.65rem + 1vw, 1.75rem);
-    --section-h3: clamp(1.1rem, 0.55rem + 0.55vw, 1.35rem);
-    --stat-number: clamp(1.25rem, 0.65rem + 0.7vw, 1.65rem);
-    --text-lg-size: 1rem;
-    --text-body: 0.9rem;
+    --hero-h1: clamp(1.55rem, 0.78rem + 1.08vw, 2.15rem);
+    --section-display: clamp(1.32rem, 0.64rem + 0.92vw, 1.82rem);
+    --section-h2: clamp(1.15rem, 0.55rem + 0.72vw, 1.55rem);
+    --section-h3: clamp(1rem, 0.45rem + 0.44vw, 1.22rem);
+    --stat-number: clamp(1.05rem, 0.52rem + 0.55vw, 1.35rem);
+    --text-lg-size: 0.9rem;
+    --text-body: 0.8125rem;
+    --btn-cta: 0.72rem;
   }
 }
 
 @media (max-width: 1023px) {
   #root {
-    --hero-h1: clamp(1.45rem, 0.7rem + 1.35vw, 1.9rem);
-    --section-display: clamp(1.35rem, 0.65rem + 1.1vw, 1.85rem);
-    --section-h2: clamp(1.2rem, 0.55rem + 0.9vw, 1.55rem);
-    --section-h3: clamp(1.05rem, 0.45rem + 0.5vw, 1.25rem);
-    --stat-number: clamp(1.15rem, 0.55rem + 0.6vw, 1.45rem);
-    --text-lg-size: 0.9375rem;
-    --text-body: 0.875rem;
+    --hero-h1: clamp(1.35rem, 0.65rem + 1.2vw, 1.75rem);
+    --section-display: clamp(1.2rem, 0.55rem + 1vw, 1.6rem);
+    --section-h2: clamp(1.05rem, 0.45rem + 0.85vw, 1.4rem);
+    --section-h3: clamp(0.95rem, 0.4rem + 0.45vw, 1.15rem);
+    --stat-number: clamp(1.05rem, 0.5rem + 0.55vw, 1.35rem);
+    --text-lg-size: 0.875rem;
+    --text-body: 0.8125rem;
+    --btn-cta: 0.7rem;
+  }
+
+  #root section.py-24,
+  #root section.py-20,
+  #root section.py-24.md\:py-36 {
+    padding-top: 2.75rem !important;
+    padding-bottom: 2.75rem !important;
+  }
+}
+
+@media (max-width: 767px) {
+  #root {
+    --hero-h1: clamp(1.15rem, 4.8vw + 0.4rem, 1.5rem);
+    --section-display: clamp(1.05rem, 3.8vw + 0.35rem, 1.3rem);
+    --section-h2: clamp(0.95rem, 3.2vw + 0.3rem, 1.2rem);
+    --section-h3: clamp(0.875rem, 2vw + 0.25rem, 1rem);
+    --stat-number: clamp(0.95rem, 3.5vw + 0.3rem, 1.25rem);
+    --text-lg-size: 0.8125rem;
+    --text-body: 0.75rem;
+    --btn-cta: 0.65rem;
+  }
+
+  #root section.py-24,
+  #root section.py-20,
+  #root section.py-24.md\:py-36 {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  #root .premium-card,
+  #root .group.bg-card.rounded-3xl {
+    padding: 1rem !important;
+  }
+
+  #root #inicio p.text-sm,
+  #root #inicio p.md\:text-lg,
+  #root #inicio p {
+    font-size: 0.8125rem !important;
+    max-width: 22rem;
+  }
+
+  #root .text-center.mb-16,
+  #root .text-center.mb-20,
+  #root section .text-center.mb-16,
+  #root section .text-center.mb-20 {
+    margin-bottom: 1.25rem !important;
+  }
+
+  #root .premium-card > div.w-14,
+  #root .group.bg-card.rounded-3xl > div.w-14 {
+    width: 2.25rem !important;
+    height: 2.25rem !important;
+    min-width: 2.25rem !important;
+    min-height: 2.25rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  #root .premium-card > div.w-14 svg,
+  #root .group.bg-card.rounded-3xl > div.w-14 svg {
+    width: 1.125rem !important;
+    height: 1.125rem !important;
+  }
+}
+
+@media (max-width: 767px) {
+  #root .nossa-historia-section h2 {
+    font-size: clamp(1.22rem, 5.2vw + 0.4rem, 1.48rem) !important;
+    line-height: 1.15 !important;
   }
 }
 
 #root #inicio h1,
 #root #inicio h1.font-display,
 #root #inicio h1.lg\:text-7xl,
-#root #inicio h1.md\:text-6xl {
+#root #inicio h1.md\:text-6xl,
+#root #inicio h1.sm\:text-5xl {
   font-size: var(--hero-h1) !important;
   line-height: 1.1 !important;
 }
@@ -105,6 +178,7 @@
 
 #root h2.text-3xl,
 #root h2.md\:text-5xl,
+#root h2.md\:text-4xl,
 #root .text-3xl.md\:text-5xl,
 #root h1.text-4xl,
 #root h1.md\:text-6xl,
@@ -144,61 +218,93 @@
   font-size: var(--text-lg-size) !important;
 }
 
+#root .nossa-historia-section p,
+#root .nossa-historia-section .text-\[16px\] {
+  font-size: var(--text-body) !important;
+  line-height: 1.65 !important;
+}
+
 #root .premium-card p,
 #root .premium-card ul li,
-#root .nossa-historia-section p,
 #root .site-timeline-card p,
 #root .text-\[15px\] {
   font-size: var(--text-body) !important;
 }
 
-/* Layout compacto — só abaixo de xl (monitores grandes mantêm espaçamento original) */
-@media (max-width: 1535px) {
+/* Hero — badge e botões proporcionais ao breakpoint */
+#root #inicio .inline-flex.items-center.gap-2 p,
+#root #inicio .text-\[10px\],
+#root #inicio .text-\[10px\].md\:text-xs {
+  font-size: clamp(0.55rem, 0.48rem + 0.12vw, 0.6875rem) !important;
+}
+
+#root #inicio a.rounded-full {
+  font-size: var(--btn-cta) !important;
+  padding: clamp(0.45rem, 0.35rem + 0.25vw, 0.65rem) clamp(0.85rem, 0.65rem + 0.5vw, 1.35rem) !important;
+}
+
+#root #inicio a.rounded-full svg {
+  width: clamp(12px, 0.75rem + 0.15vw, 16px) !important;
+  height: clamp(12px, 0.75rem + 0.15vw, 16px) !important;
+}
+
+#root #inicio a.border-b,
+#root #inicio .flex.flex-wrap.items-center.gap-4 > a:not(.rounded-full) {
+  font-size: var(--btn-cta) !important;
+}
+
+/* Notebooks 14"–20" (1024–1919px) — títulos um pouco maiores que o compacto padrão */
+@media (min-width: 1024px) and (max-width: 1919px) {
+  #root {
+    --hero-h1: clamp(1.75rem, 0.95rem + 1.35vw, 2.55rem);
+    --section-display: clamp(1.5rem, 0.82rem + 1.15vw, 2.25rem);
+    --section-h2: clamp(1.32rem, 0.68rem + 0.92vw, 1.78rem);
+    --section-h3: clamp(1.12rem, 0.55rem + 0.52vw, 1.38rem);
+    --stat-number: clamp(1.25rem, 0.65rem + 0.75vw, 1.85rem);
+  }
+}
+
+/* Layout compacto — notebooks e tablets (mobile tem regras próprias) */
+@media (min-width: 768px) and (max-width: 1535px) {
   #root section.py-24,
   #root section.py-20,
   #root section.py-24.md\:py-36 {
-    padding-top: 3.5rem !important;
-    padding-bottom: 3.5rem !important;
+    padding-top: clamp(2.5rem, 1.5rem + 2vw, 3.25rem) !important;
+    padding-bottom: clamp(2.5rem, 1.5rem + 2vw, 3.25rem) !important;
   }
 
   #root #inicio p.text-sm,
   #root #inicio p.md\:text-lg,
   #root #inicio p {
     font-size: var(--text-lg-size) !important;
-    max-width: 32rem;
+    max-width: 28rem;
+  }
+
+  #root #inicio h1 {
+    margin-bottom: clamp(0.75rem, 0.5rem + 0.5vw, 1.25rem) !important;
   }
 }
 
-@media (max-width: 1279px) {
+@media (min-width: 768px) and (max-width: 1279px) {
   #root .premium-card,
   #root .group.bg-card.rounded-3xl {
-    padding: 1.5rem !important;
+    padding: 1.25rem !important;
   }
 }
 
-@media (max-width: 1023px) {
-  #root #inicio .inline-flex.items-center.gap-2 p {
-    font-size: 0.625rem !important;
-    letter-spacing: 0.26em !important;
+@media (min-width: 1536px) {
+  #root section.py-24,
+  #root section.py-20,
+  #root section.py-24.md\:py-36 {
+    padding-top: clamp(3.5rem, 2rem + 2.5vw, 5.5rem) !important;
+    padding-bottom: clamp(3.5rem, 2rem + 2.5vw, 5.5rem) !important;
   }
 
-  #root #inicio a.rounded-full {
-    font-size: 0.75rem !important;
-    padding: 0.65rem 1.25rem !important;
-  }
-}
-
-/* Nossa História — telas grandes (levemente maior que o padrão) */
-@media (min-width: 1280px) {
-  #root .nossa-historia-section h2 {
-    font-size: clamp(1.85rem, 1.05rem + 0.95vw, 2.25rem) !important;
-    line-height: 1.15 !important;
-  }
-
-  #root .nossa-historia-section p,
-  #root .nossa-historia-section .text-\[16px\] {
-    font-size: clamp(1rem, 0.92rem + 0.12vw, 1.0625rem) !important;
-    line-height: 1.7 !important;
+  #root #inicio p.text-sm,
+  #root #inicio p.md\:text-lg,
+  #root #inicio p {
+    font-size: var(--text-lg-size) !important;
+    max-width: 36rem;
   }
 }
 
@@ -206,7 +312,7 @@
 /* === overrides.css === */
 /* Header fixo */
 html {
-  scroll-padding-top: 4rem;
+  scroll-padding-top: 3.75rem;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -215,7 +321,15 @@ html {
 @media (max-width: 767px) {
   html,
   body {
-    overscroll-behavior-y: none;
+    overscroll-behavior-y: auto;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #root,
+  #root > .min-h-screen {
+    overflow: visible !important;
+    height: auto !important;
   }
 }
 
@@ -236,14 +350,15 @@ nav {
 nav .site-mobile-nav {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
+  align-items: center;
   width: 100%;
+  text-align: center;
 }
 
 nav .site-mobile-nav .site-nav-link {
   display: block !important;
   width: 100% !important;
-  text-align: left;
+  text-align: center !important;
   padding-top: 0.75rem !important;
   padding-bottom: 0.75rem !important;
   font-size: 0.9375rem !important;
@@ -257,36 +372,337 @@ nav .site-mobile-nav .site-nav-link:last-child {
 
 nav > div,
 nav .h-16 {
-  min-height: 4.75rem !important;
+  min-height: 3.75rem !important;
   height: auto !important;
 }
 
 @media (min-width: 768px) {
   nav > div,
   nav .md\:h-\[4\.5rem\] {
-    min-height: 5.25rem !important;
+    min-height: 4.25rem !important;
   }
 }
 
 nav .max-w-7xl {
   align-items: center;
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+/* Menu desktop — à direita, um pouco mais para dentro em 13"–20" */
+@media (min-width: 768px) and (max-width: 1999px) {
+  nav .max-w-7xl {
+    justify-content: space-between !important;
+    padding-left: clamp(1.5rem, 2.5vw, 2.25rem) !important;
+    padding-right: clamp(1.5rem, 2.5vw, 2.25rem) !important;
+  }
+
+  nav .max-w-7xl .hidden.md\:flex {
+    margin-left: auto !important;
+    margin-right: clamp(2rem, 5vw, 4.5rem) !important;
+    gap: clamp(1.75rem, 2.2vw, 2.35rem) !important;
+  }
 }
 
 .site-header-logo {
-  height: 2.75rem !important;
+  height: 2.35rem !important;
   width: auto !important;
-  max-width: 170px !important;
+  max-width: 150px !important;
   object-fit: contain;
   object-position: left center;
   display: block;
 }
 
+/* Header levemente espelhado — sem linha dura */
+.site-header {
+  background: rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(18px) saturate(1.45) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.45) !important;
+  border-bottom: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+.site-header--scrolled {
+  background: rgba(255, 255, 255, 0.58) !important;
+  backdrop-filter: blur(20px) saturate(1.35) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.35) !important;
+  border-bottom: none !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 6px 20px rgba(0, 0, 0, 0.06) !important;
+}
+
+.site-header--top .site-nav-link {
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  font-weight: 600;
+}
+
+.site-header--top .site-nav-link:hover,
+.site-header--top .site-nav-link.is-active {
+  color: #ff9a4a !important;
+}
+
+.site-header--top .site-menu-toggle {
+  color: #fff !important;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+}
+
+.site-header--top .site-header-logo {
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.4));
+}
+
+.site-header--scrolled .site-nav-link {
+  color: rgba(24, 24, 24, 0.9) !important;
+  text-shadow: none;
+  font-weight: 600;
+}
+
+.site-header--scrolled .site-nav-link:hover,
+.site-header--scrolled .site-nav-link.is-active {
+  color: hsl(25 95% 45%) !important;
+}
+
+.site-header--scrolled .site-menu-toggle {
+  color: rgba(24, 24, 24, 0.92) !important;
+  filter: none;
+}
+
+.site-header--scrolled .site-header-logo {
+  filter: none;
+}
+
+/* Stats — fundo limpo com brilho laranja */
+.site-stats-section {
+  isolation: isolate;
+  background: #0c0a08 !important;
+}
+
+.site-stats-bg {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 20%, rgba(242, 107, 28, 0.22), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 80%, rgba(255, 140, 50, 0.12), transparent 50%),
+    linear-gradient(145deg, #120e0b 0%, #1a120c 45%, #0d0b09 100%) !important;
+}
+
+/* Hero das páginas /sobre e /franqueado */
+.site-page-hero {
+  min-height: 100svh !important;
+}
+
+.site-page-hero-img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  object-fit: cover !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+/* Sobre: prioriza o topo e corta mais embaixo */
+.site-page-hero-img--sobre {
+  object-position: center 30% !important;
+}
+
+.site-page-hero-img--investidor {
+  object-position: center 52% !important;
+}
+
+.site-page-hero-img--investidor-pp {
+  object-position: 58% 30% !important;
+  transform: scale(0.68) !important;
+  transform-origin: 82% 32% !important;
+}
+
+/* Investidor: mescla natural BK ↔ Popeyes (sem linha de divisão) */
+.site-investidor-split {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+}
+
+.site-investidor-split-pane {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  flex: none !important;
+}
+
+.site-investidor-split-pane--left {
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    #000 38%,
+    rgba(0, 0, 0, 0.85) 50%,
+    rgba(0, 0, 0, 0.35) 60%,
+    transparent 74%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    #000 38%,
+    rgba(0, 0, 0, 0.85) 50%,
+    rgba(0, 0, 0, 0.35) 60%,
+    transparent 74%
+  );
+}
+
+.site-investidor-split-pane--right {
+  z-index: 2;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 40%,
+    rgba(0, 0, 0, 0.3) 52%,
+    rgba(0, 0, 0, 0.8) 64%,
+    #000 74%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 40%,
+    rgba(0, 0, 0, 0.3) 52%,
+    rgba(0, 0, 0, 0.8) 64%,
+    #000 74%,
+    #000 100%
+  );
+}
+
+.site-investidor-split-pane img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+/* Menos zoom no Popeyes — letreiro e loja legíveis */
+.site-investidor-split-pane--right img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: 58% 30% !important;
+  transform: scale(0.68) !important;
+  transform-origin: 82% 32% !important;
+}
+
+.site-investidor-split > .absolute.inset-0 {
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Início: desce o Popeyes para o letreiro ficar abaixo do header */
+#inicio img[src*="Popeyes"] {
+  object-fit: cover !important;
+  object-position: center 48% !important;
+  transform: scale(0.92) translateY(6%) !important;
+  transform-origin: center center !important;
+}
+
+#inicio .absolute.inset-0:has(img[src*="Popeyes"]) {
+  overflow: hidden !important;
+  background: #0a0a0a;
+}
+
+.site-page-hero .relative.z-10 {
+  padding-bottom: 3.5rem;
+}
+
+.site-page-hero .relative.z-10 h1 {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.site-page-hero .relative.z-10 p {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Mapa: sem balão do Leaflet — só o modal */
+.leaflet-popup,
+.leaflet-tooltip {
+  display: none !important;
+}
+
+/* Cue de scroll discreto — Início / Sobre / Investidor */
+.site-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.6rem;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.25s ease, opacity 0.25s ease;
+  opacity: 0.85;
+}
+
+.site-scroll-cue:hover {
+  color: rgba(255, 255, 255, 0.78);
+  background: transparent;
+  border: none;
+  opacity: 1;
+}
+
+.site-scroll-cue-line {
+  display: block;
+  width: 1px;
+  height: 2rem;
+  background: rgba(255, 255, 255, 0.45);
+  transform-origin: top center;
+  animation: site-scroll-bounce 1.6s ease-in-out infinite;
+}
+
+.site-scroll-cue svg {
+  display: none;
+}
+
+@keyframes site-scroll-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 0.85;
+  }
+}
+
+/* Início: desce o enquadramento para não cortar o topo */
+#inicio img[alt="Grupo Alvim restaurante"] {
+  object-position: center 36% !important;
+}
+
+@media (max-width: 767px) {
+  .site-header-logo {
+    height: 2.65rem !important;
+    max-width: 168px !important;
+  }
+}
+
 @media (min-width: 768px) {
   .site-header-logo {
-    height: 4.85rem !important;
-    max-width: 290px !important;
+    height: 3.25rem !important;
+    max-width: 200px !important;
   }
 }
 
@@ -295,7 +711,7 @@ nav .site-nav-link {
   position: relative;
   display: inline-block;
   padding-bottom: 0.35rem;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   transition: color 0.25s ease, transform 0.25s ease;
 }
 
@@ -324,6 +740,19 @@ nav .site-nav-link.is-active::after {
   transform: scaleX(1);
 }
 
+/* Formulário — botão enviar sempre visível */
+#root form button[type="submit"],
+form button[type="submit"].w-full.bg-primary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 3rem !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  cursor: pointer;
+}
+
 nav .md\:hidden .site-nav-link:hover,
 nav .md\:hidden .site-nav-link.is-active {
   transform: none;
@@ -333,15 +762,15 @@ nav .md\:hidden .site-nav-link.is-active {
 /* Footer */
 .site-footer {
   background: hsl(0 0% 99%) !important;
-  padding-top: 2.5rem !important;
+  padding-top: 2rem !important;
   padding-bottom: 0 !important;
 }
 
 .site-footer .footer-main-grid {
-  gap: 2rem !important;
-  margin-bottom: 1.25rem !important;
+  gap: 1.5rem !important;
+  margin-bottom: 1rem !important;
   padding-top: 0;
-  padding-bottom: 2rem;
+  padding-bottom: 1.5rem;
 }
 
 .site-footer .footer-brand-col {
@@ -350,20 +779,20 @@ nav .md\:hidden .site-nav-link.is-active {
 }
 
 .site-footer .footer-brand-logo {
-  height: 4.5rem !important;
+  height: 3rem !important;
   width: auto !important;
-  max-width: 270px !important;
+  max-width: 200px !important;
   filter: none !important;
   opacity: 1;
   object-fit: contain;
   object-position: center;
-  margin: 0 auto 1rem !important;
+  margin: 0 auto 0.75rem !important;
 }
 
 .site-footer .footer-brand-col p {
-  font-size: 0.9375rem !important;
-  line-height: 1.65 !important;
-  max-width: 22rem;
+  font-size: 0.8125rem !important;
+  line-height: 1.6 !important;
+  max-width: 20rem;
   margin-left: auto;
   margin-right: auto;
 }
@@ -393,18 +822,18 @@ nav .md\:hidden .site-nav-link.is-active {
 }
 
 .site-footer .footer-main-grid h4 {
-  font-size: 0.8125rem !important;
-  letter-spacing: 0.18em !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.16em !important;
 }
 
 .site-footer .footer-main-grid .flex.flex-col.gap-3 a {
-  font-size: 0.9375rem !important;
+  font-size: 0.8125rem !important;
 }
 
 .site-footer .footer-contact-link,
 .site-footer .footer-location {
-  font-size: 0.875rem !important;
-  line-height: 1.55 !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.5 !important;
 }
 
 .site-footer .grid > div:last-child,
@@ -437,24 +866,25 @@ nav .md\:hidden .site-nav-link.is-active {
 
 @media (min-width: 768px) {
   .site-footer .footer-main-grid {
-    gap: 4rem !important;
-    padding-bottom: 3rem;
+    gap: 2.5rem !important;
+    padding-bottom: 2rem;
   }
 
   .site-footer .footer-brand-logo {
-    height: 5rem !important;
-    max-width: 300px !important;
+    height: 3.35rem !important;
+    max-width: 220px !important;
   }
 }
 
 @media (min-width: 1024px) {
   .site-footer .footer-main-grid {
-    gap: 5rem !important;
+    gap: 3rem !important;
   }
 }
 
 .site-footer .footer-legal-links {
   gap: 0 !important;
+  margin-bottom: 0.65rem !important;
 }
 
 .site-footer .footer-legal-sep {
@@ -466,15 +896,15 @@ nav .md\:hidden .site-nav-link.is-active {
 }
 
 .site-footer .footer-copyright {
-  padding-top: 1rem !important;
-  padding-bottom: 2.25rem !important;
+  padding-top: 0.75rem !important;
+  padding-bottom: 1rem !important;
   margin-top: 0 !important;
   border-color: hsl(0 0% 90% / 0.8) !important;
 }
 
 .site-footer .footer-copyright p {
   font-size: 0.65rem;
-  line-height: 1.5;
+  line-height: 1.45;
   max-width: 52rem;
   margin: 0 auto;
   letter-spacing: 0.01em;
@@ -482,7 +912,7 @@ nav .md\:hidden .site-nav-link.is-active {
 
 /* Mapa — altura só no wrapper; filhos 100% (evita faixa branca no mobile) */
 #nossas-lojas-mapa {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 4.25rem;
   height: 480px;
   overflow: hidden;
   line-height: 0;
@@ -509,37 +939,107 @@ nav .md\:hidden .site-nav-link.is-active {
   }
 }
 
+/* Pins com ícone BK / Popeyes */
+.leaflet-marker-icon.site-store-pin {
+  background: transparent !important;
+  border: none !important;
+}
+
+.site-store-pin-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 36px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.site-store-pin-icon {
+  width: 34px;
+  height: 34px;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  border-radius: 10px;
+  background: transparent;
+}
+
+.site-store-pin-wrap--bk .site-store-pin-icon {
+  border-radius: 10px;
+}
+
+.site-store-pin-wrap--pp .site-store-pin-icon {
+  border-radius: 50%;
+}
+
+.site-store-pin-tail {
+  width: 0;
+  height: 0;
+  margin-top: -1px;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #f26b1c;
+}
+
+.site-store-pin-wrap--pp .site-store-pin-tail {
+  border-top-color: #ff7900;
+}
+
 @media (max-width: 1023px) {
   #nossas-lojas-mapa .leaflet-marker-icon.site-store-pin {
-    width: 18px !important;
-    height: 24px !important;
-    margin-left: -9px !important;
-    margin-top: -24px !important;
+    width: 28px !important;
+    height: 34px !important;
+    margin-left: -14px !important;
+    margin-top: -34px !important;
   }
 
-  #nossas-lojas-mapa .leaflet-marker-icon.site-store-pin svg {
-    width: 18px !important;
-    height: 24px !important;
-    display: block;
+  #nossas-lojas-mapa .site-store-pin-wrap {
+    width: 28px;
+  }
+
+  #nossas-lojas-mapa .site-store-pin-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+  }
+
+  #nossas-lojas-mapa .site-store-pin-tail {
+    border-left-width: 5px;
+    border-right-width: 5px;
+    border-top-width: 8px;
   }
 }
 
 @media (max-width: 767px) {
   #nossas-lojas-mapa {
-    height: 180px;
+    height: 260px;
     margin-bottom: 1.25rem !important;
   }
 
-  #nossas-lojas-mapa .leaflet-marker-icon.site-store-pin {
-    width: 16px !important;
-    height: 21px !important;
-    margin-left: -8px !important;
-    margin-top: -21px !important;
+  #nossas-lojas-mapa .leaflet-container {
+    width: 100% !important;
   }
 
-  #nossas-lojas-mapa .leaflet-marker-icon.site-store-pin svg {
-    width: 16px !important;
-    height: 21px !important;
+  #nossas-lojas-mapa .leaflet-marker-icon.site-store-pin {
+    width: 24px !important;
+    height: 30px !important;
+    margin-left: -12px !important;
+    margin-top: -30px !important;
+  }
+
+  #nossas-lojas-mapa .site-store-pin-wrap {
+    width: 24px;
+  }
+
+  #nossas-lojas-mapa .site-store-pin-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+  }
+
+  #nossas-lojas-mapa .site-store-pin-tail {
+    border-left-width: 5px;
+    border-right-width: 5px;
+    border-top-width: 7px;
   }
 
   #nossas-lojas-mapa .leaflet-control-zoom {
@@ -603,16 +1103,28 @@ nav .md\:hidden .site-nav-link.is-active {
 .site-timeline-item {
   position: relative;
   z-index: 1;
+  align-items: flex-start !important;
 }
 
 .site-timeline-marker {
   position: relative;
   z-index: 2;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-shrink: 0 !important;
 }
 
 .site-timeline-year {
   position: relative;
   z-index: 3;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
   background: hsl(25 60% 94%) !important;
   color: hsl(25 95% 48%) !important;
   border: 2px solid hsl(25 95% 53%) !important;
@@ -621,6 +1133,16 @@ nav .md\:hidden .site-nav-link.is-active {
 }
 
 .site-timeline-year span {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  font-variant-numeric: tabular-nums;
   color: hsl(25 95% 45%) !important;
 }
 
@@ -628,6 +1150,9 @@ nav .md\:hidden .site-nav-link.is-active {
   min-height: 3.5rem !important;
   width: 3px !important;
   margin-top: 0.75rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  align-self: center !important;
   border-radius: 999px;
   background: linear-gradient(
     180deg,
@@ -643,7 +1168,8 @@ nav .md\:hidden .site-nav-link.is-active {
 
 .site-timeline-card {
   position: relative;
-  top: 0.25rem;
+  top: 0 !important;
+  align-self: flex-start !important;
   background: hsl(0 0% 100% / 0.94) !important;
   backdrop-filter: blur(4px);
   border-left: 3px solid hsl(25 95% 53% / 0.45) !important;
@@ -655,7 +1181,23 @@ nav .md\:hidden .site-nav-link.is-active {
 }
 
 .site-timeline-item:last-child .site-timeline-card {
-  margin-bottom: 0;
+  margin-bottom: 0 !important;
+}
+
+.site-timeline-item:last-child .site-timeline-marker {
+  transform: translateY(-0.15rem);
+}
+
+.site-timeline-item:last-child .site-timeline-year {
+  margin-top: 0 !important;
+}
+
+.site-timeline-item:last-child:hover .site-timeline-marker {
+  transform: translateY(-0.15rem);
+}
+
+.site-timeline-item:last-child:hover .site-timeline-year {
+  transform: scale(1.08);
 }
 
 .site-timeline-item:hover .site-timeline-year {
@@ -679,10 +1221,58 @@ nav .md\:hidden .site-nav-link.is-active {
 @media (min-width: 768px) {
   .site-timeline-item {
     gap: 2.5rem;
+    align-items: flex-start !important;
   }
 
   .site-timeline-card {
-    top: 0.5rem;
+    top: 0 !important;
+    align-self: flex-start !important;
+  }
+
+  .site-timeline-item:last-child .site-timeline-marker {
+    transform: translateY(-0.2rem);
+  }
+
+  .site-timeline-item:last-child:hover .site-timeline-marker {
+    transform: translateY(-0.2rem);
+  }
+}
+
+@media (max-width: 1023px) {
+  .site-timeline-item {
+    gap: 0.75rem !important;
+  }
+
+  .site-timeline-year,
+  .site-timeline-year.w-16,
+  .site-timeline-year.md\:w-20 {
+    width: 2.35rem !important;
+    height: 2.35rem !important;
+    min-width: 2.35rem !important;
+    max-width: 2.35rem !important;
+    border-radius: 0.65rem !important;
+    border-width: 1.5px !important;
+    box-shadow: 0 4px 14px hsl(25 95% 53% / 0.14) !important;
+  }
+
+  .site-timeline-year span,
+  .site-timeline-year .text-base,
+  .site-timeline-year .md\:text-lg {
+    font-size: 0.68rem !important;
+    line-height: 1 !important;
+    font-weight: 800 !important;
+  }
+
+  .site-timeline-line {
+    min-height: 2.25rem !important;
+    width: 2px !important;
+    margin-top: 0.35rem !important;
+  }
+
+  .site-timeline-card {
+    margin-bottom: 0.75rem !important;
+    padding: 0.75rem 0.85rem !important;
+    border-radius: 0.85rem !important;
   }
 }
 
@@ -691,7 +1281,18 @@ nav .md\:hidden .site-nav-link.is-active {
 #nossa-historia,
 .nossa-historia-section,
 #hero-investidor {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 4.25rem;
+}
+
+@media (min-width: 768px) {
+  #hero-investidor {
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  #hero-investidor > .relative.z-10 {
+    transform: translateY(-1rem);
+  }
 }
 
 .site-history-media {
@@ -725,47 +1326,63 @@ nav .md\:hidden .site-nav-link.is-active {
   object-position: center;
   margin: 0;
   box-sizing: border-box;
+  box-shadow:
+    0 2px 4px hsl(0 0% 0% / 0.06),
+    0 10px 24px -6px hsl(0 0% 0% / 0.16),
+    0 18px 40px -12px hsl(25 30% 20% / 0.12) !important;
 }
 
 .nossa-historia-section .max-w-5xl {
-  align-items: stretch;
+  align-items: stretch !important;
+}
+
+.nossa-historia-section .max-w-5xl.items-start {
+  align-items: stretch !important;
 }
 
 .history-text-col {
   display: flex;
   flex-direction: column;
+  min-height: 0;
 }
 
 .history-text-col h2 {
-  margin-bottom: 2.5rem;
+  margin-bottom: clamp(1rem, 1.5vw, 2.5rem) !important;
 }
 
-/* Nossa História — responsivo: imagens acompanham altura do texto */
+.history-text-col .space-y-6 > * + * {
+  margin-top: clamp(0.85rem, 1.2vw, 1.5rem) !important;
+}
+
+/* Nossa História — imagens acompanham do título até o fim do texto */
 @media (min-width: 768px) {
   .nossa-historia-section .max-w-5xl {
-    grid-template-columns: 1fr min(42%, 28rem) !important;
-    gap: clamp(2rem, 4vw, 4rem) !important;
+    grid-template-columns: 1fr min(34%, 22rem) !important;
+    gap: clamp(1.25rem, 2.5vw, 2.5rem) !important;
     align-items: stretch !important;
   }
 
   .site-history-media {
-    max-width: min(100%, clamp(16rem, 30vw, 28rem));
+    max-width: min(100%, clamp(13rem, 32%, 22rem));
     margin-left: auto;
     margin-right: 0;
     align-self: stretch;
     display: flex;
     flex-direction: column;
-    min-height: 100%;
+    height: 100%;
+    min-height: 0;
   }
 
   .site-history-media .sticky,
   .site-history-media .site-history-stack {
     flex: 1 1 auto;
+    height: 100%;
     min-height: 100%;
     display: grid !important;
     grid-template-rows: 1fr 1fr;
-    gap: clamp(0.65rem, 1.2vw, 1rem) !important;
+    gap: clamp(0.5rem, 1vw, 0.85rem) !important;
     align-content: stretch;
+    position: static !important;
   }
 
   .site-history-media img.site-history-photo-main,
@@ -776,19 +1393,48 @@ nav .md\:hidden .site-nav-link.is-active {
     width: 100%;
     aspect-ratio: unset;
     object-fit: cover;
+    border-radius: 1rem !important;
+    box-shadow:
+      0 3px 6px hsl(0 0% 0% / 0.07),
+      0 14px 32px -8px hsl(0 0% 0% / 0.2),
+      0 22px 48px -14px hsl(25 35% 18% / 0.14) !important;
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (max-width: 1535px) {
+  .nossa-historia-section .max-w-5xl {
+    grid-template-columns: 1fr min(36%, 24rem) !important;
+  }
+
   .site-history-media {
-    max-width: min(100%, clamp(19rem, 28vw, 30rem));
+    max-width: min(100%, clamp(14rem, 30%, 24rem));
+  }
+}
+
+@media (min-width: 1536px) {
+  .nossa-historia-section .max-w-5xl {
+    grid-template-columns: 1fr min(40%, 28rem) !important;
+    gap: clamp(2rem, 3.5vw, 4rem) !important;
+  }
+
+  .site-history-media {
+    max-width: min(100%, clamp(17rem, 26vw, 30rem));
+  }
+
+  .site-history-media img.site-history-photo-main,
+  .site-history-media img.site-history-photo-secondary {
+    border-radius: 1.5rem !important;
   }
 }
 
 @media (max-width: 767px) {
+  .history-text-col h2 {
+    margin-bottom: 1rem !important;
+  }
+
   .nossa-historia-section .max-w-5xl {
     grid-template-columns: 1fr !important;
-    gap: 2rem !important;
+    gap: 1.25rem !important;
   }
 
   .site-history-media {
@@ -798,30 +1444,30 @@ nav .md\:hidden .site-nav-link.is-active {
 
   .site-history-media img.site-history-photo-main,
   .site-history-media img.site-history-photo-secondary {
-    max-height: clamp(160px, 44vw, 260px) !important;
+    max-height: clamp(130px, 40vw, 210px) !important;
     min-height: unset !important;
     aspect-ratio: 4 / 3;
     height: auto;
+    box-shadow:
+      0 2px 4px hsl(0 0% 0% / 0.06),
+      0 8px 20px -5px hsl(0 0% 0% / 0.14),
+      0 16px 32px -10px hsl(25 30% 20% / 0.1) !important;
   }
 
   .nossa-historia-section h2 {
-    font-size: 1.35rem !important;
+    font-size: clamp(1.22rem, 5.2vw + 0.4rem, 1.48rem) !important;
+    line-height: 1.15 !important;
   }
 
   .nossa-historia-section p {
-    font-size: 0.8125rem !important;
-    line-height: 1.6 !important;
-  }
-
-  .min-h-\[80vh\] h1.text-4xl {
-    font-size: 1.35rem !important;
-    line-height: 1.2 !important;
+    font-size: var(--text-body, 0.75rem) !important;
+    line-height: 1.55 !important;
   }
 
   .min-h-\[80vh\] .text-xs.tracking-\[0\.4em\] {
-    font-size: 0.55rem !important;
-    letter-spacing: 0.22em !important;
-    padding: 0.35rem 0.65rem !important;
+    font-size: 0.5rem !important;
+    letter-spacing: 0.18em !important;
+    padding: 0.3rem 0.55rem !important;
   }
 }
 
@@ -912,18 +1558,32 @@ nav .md\:hidden .site-nav-link.is-active {
   color: hsl(0 0% 45%) !important;
 }
 
-.site-presence-map {
+  .site-presence-map {
   background: transparent;
-  min-height: 220px;
+  min-height: 160px;
 }
 
 .site-presence-map-img {
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 240px;
+  max-height: 180px;
   object-fit: contain;
   object-position: center;
+}
+
+@media (max-width: 767px) {
+  .site-presence-map {
+    min-height: 120px;
+  }
+
+  .site-presence-map-img {
+    max-height: 130px;
+  }
+
+  .site-presence-card {
+    padding: 0.85rem !important;
+  }
 }
 
 /* Modal lojas — logo da marca */
@@ -932,9 +1592,9 @@ nav .md\:hidden .site-nav-link.is-active {
 }
 
 .store-modal-brand {
-  height: 3.85rem !important;
+  height: clamp(2.4rem, 1.4rem + 1vw, 3.85rem) !important;
   max-height: none !important;
-  max-width: 10.5rem !important;
+  max-width: clamp(6.75rem, 3.5rem + 2.5vw, 10.5rem) !important;
   width: auto !important;
   object-fit: contain;
   object-position: right bottom;
@@ -944,13 +1604,34 @@ nav .md\:hidden .site-nav-link.is-active {
 }
 
 .store-modal-brand[alt="Popeyes"] {
-  height: 4.75rem !important;
-  max-width: 13.5rem !important;
+  height: clamp(2.75rem, 1.65rem + 1.15vw, 4.75rem) !important;
+  max-width: clamp(8rem, 4.25rem + 3vw, 13.5rem) !important;
 }
 
 .store-modal-brand[alt="Burger King"] {
-  height: 4rem !important;
-  max-width: 11rem !important;
+  height: clamp(2.55rem, 1.5rem + 1.05vw, 4rem) !important;
+  max-width: clamp(7rem, 3.75rem + 2.75vw, 11rem) !important;
+}
+
+@media (min-width: 768px) and (max-width: 1535px) {
+  .store-modal-brand {
+    height: 2.5rem !important;
+    max-width: 7rem !important;
+  }
+
+  .store-modal-brand[alt="Popeyes"] {
+    height: 2.9rem !important;
+    max-width: 8.5rem !important;
+  }
+
+  .store-modal-brand[alt="Burger King"] {
+    height: 2.65rem !important;
+    max-width: 7.5rem !important;
+  }
+
+  .store-modal-brand:hover {
+    transform: scale(1.08);
+  }
 }
 
 .store-modal-brand:hover {
@@ -960,89 +1641,37 @@ nav .md\:hidden .site-nav-link.is-active {
 }
 
 /* Hero — imagem de fundo (slideshow) */
-#inicio {
-  position: relative !important;
-  overflow: hidden !important;
-}
-
-#inicio > .absolute,
-#inicio .absolute.inset-0 {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-height: 100% !important;
-}
-
-section img[alt="Grupo Alvim restaurante"],
-#inicio .absolute.inset-0 img {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-width: 100% !important;
-  min-height: 100% !important;
-  max-width: none !important;
-  object-fit: cover !important;
-  object-position: center center !important;
+section img[alt="Grupo Alvim restaurante"] {
   transform: translateZ(0);
   backface-visibility: hidden;
 }
 
-@media (max-width: 767px) {
-  #inicio {
-    min-height: 100svh !important;
-    min-height: 100dvh !important;
-  }
-
-  #inicio > .absolute,
-  #inicio .absolute.inset-0 {
-    min-height: 100svh !important;
-    min-height: 100dvh !important;
-  }
-}
-
-/* Telas grandes — mesma escala compacta do dev */
-@media (min-width: 1536px) {
-  #root .text-7xl,
-  #root .md\:text-7xl,
-  #root .lg\:text-7xl,
-  #root #inicio h1 {
-    font-size: clamp(1.9rem, 1.15rem + 1.55vw, 2.85rem) !important;
-  }
-
-  #root .text-6xl,
-  #root .md\:text-6xl,
-  #root .font-display.text-4xl,
-  #root .font-display.md\:text-6xl {
-    font-size: clamp(1.7rem, 1rem + 1.35vw, 2.5rem) !important;
-  }
-
-  #root .text-5xl,
-  #root .md\:text-5xl,
-  #root .text-3xl,
-  #root .md\:text-5xl {
-    font-size: clamp(1.5rem, 0.9rem + 1.1vw, 2.15rem) !important;
-  }
-
-  #root section.py-24,
-  #root section.py-20,
-  #root section.py-24.md\:py-36 {
-    padding-top: 3.5rem !important;
-    padding-bottom: 3.5rem !important;
-  }
-}
-
 /* Mobile — logos, modal, menu, hero */
 @media (max-width: 767px) {
-  #nossa-historia,
-  .nossa-historia-section {
-    scroll-margin-top: 4.25rem !important;
+  #inicio .absolute.inset-0,
+  #inicio .absolute.inset-0 > div {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  #inicio img[alt="Grupo Alvim restaurante"] {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 34% !important;
+  }
+
+  #inicio img[src*="Popeyes"] {
+    object-position: center 46% !important;
+    transform: scale(0.94) translateY(5%) !important;
+    transform-origin: center center !important;
   }
 
   nav > div,
   nav .h-16 {
-    min-height: 3.75rem !important;
+    min-height: 3.5rem !important;
   }
 
   nav .site-menu-toggle {
@@ -1067,8 +1696,8 @@ section img[alt="Grupo Alvim restaurante"],
   }
 
   .site-footer .footer-brand-logo {
-    height: 3.25rem !important;
-    max-width: 190px !important;
+    height: 3.05rem !important;
+    max-width: 188px !important;
   }
 
   .site-footer .footer-tagline-line1,
@@ -1114,10 +1743,10 @@ section img[alt="Grupo Alvim restaurante"],
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    padding-top: 4.5rem !important;
-    padding-bottom: 2.5rem !important;
-    min-height: 100svh !important;
-    min-height: 100dvh !important;
+    padding-top: 3.75rem !important;
+    padding-bottom: 1.75rem !important;
+    min-height: 72svh !important;
+    min-height: 72dvh !important;
   }
 
   #inicio > div.relative.z-10.w-full {
@@ -1148,11 +1777,12 @@ section img[alt="Grupo Alvim restaurante"],
     width: 100%;
   }
 
+  #root #inicio h1,
   #inicio h1 {
     text-align: center;
-    font-size: clamp(1.45rem, 6.5vw, 2rem) !important;
-    line-height: 1.15 !important;
-    margin-bottom: 1rem !important;
+    font-size: var(--hero-h1, clamp(1.15rem, 4.8vw + 0.4rem, 1.5rem)) !important;
+    line-height: 1.12 !important;
+    margin-bottom: 0.75rem !important;
   }
 
   #inicio h1 br {
@@ -1161,8 +1791,8 @@ section img[alt="Grupo Alvim restaurante"],
 
   #inicio p {
     text-align: center;
-    font-size: 0.875rem !important;
-    margin-bottom: 1.25rem !important;
+    font-size: 0.8125rem !important;
+    margin-bottom: 1rem !important;
   }
 
   #inicio .inline-flex.items-center.gap-2.mb-6,
@@ -1229,43 +1859,43 @@ section img[alt="Grupo Alvim restaurante"],
   }
 
   .text-5xl {
-    font-size: 1.65rem !important;
+    font-size: var(--stat-number, 1.15rem) !important;
   }
 
   .text-7xl,
   .md\:text-7xl {
-    font-size: 1.65rem !important;
+    font-size: var(--stat-number, 1.15rem) !important;
   }
 
   .text-4xl,
   .md\:text-4xl,
   .md\:text-6xl,
   .font-display.text-4xl {
-    font-size: 1.45rem !important;
-    line-height: 1.2 !important;
+    font-size: var(--section-display, 1.15rem) !important;
+    line-height: 1.15 !important;
   }
 
   .text-3xl {
-    font-size: 1.35rem !important;
+    font-size: var(--section-h2, 1.05rem) !important;
   }
 
   .text-2xl {
-    font-size: 1.15rem !important;
-  }
-
-  .text-xl {
     font-size: 1rem !important;
   }
 
+  .text-xl {
+    font-size: 0.9375rem !important;
+  }
+
   .text-lg {
-    font-size: 0.9rem !important;
+    font-size: var(--text-lg-size, 0.8125rem) !important;
   }
 
   /* Hero início — badge (texto no parágrafo interno, ver regras acima) */
 
   /* Stats +20 restaurantes (grid e carrossel) */
   .grid.grid-cols-2 .text-5xl {
-    font-size: 1.5rem !important;
+    font-size: var(--stat-number, 1.1rem) !important;
   }
 
   .grid.grid-cols-2 .text-xs {
@@ -1275,7 +1905,7 @@ section img[alt="Grupo Alvim restaurante"],
 
   /* O que nos move + cards inspiração */
   .premium-card {
-    padding: 1.25rem !important;
+    padding: 1rem !important;
     text-align: center;
   }
 
@@ -1288,8 +1918,8 @@ section img[alt="Grupo Alvim restaurante"],
 
   .premium-card h3,
   .group.bg-card.rounded-3xl h3 {
-    font-size: 1rem !important;
-    margin-bottom: 0.5rem !important;
+    font-size: var(--section-h3, 0.9375rem) !important;
+    margin-bottom: 0.35rem !important;
   }
 
   .premium-card ul {
@@ -1307,63 +1937,51 @@ section img[alt="Grupo Alvim restaurante"],
 
   .premium-card p,
   .group.bg-card.rounded-3xl p {
-    font-size: 0.8125rem !important;
-    line-height: 1.55 !important;
+    font-size: var(--text-body, 0.75rem) !important;
+    line-height: 1.5 !important;
+  }
+
+  .grid.grid-cols-2.md\:grid-cols-4.gap-3 {
+    gap: 0.5rem !important;
   }
 
   .grid.grid-cols-2.md\:grid-cols-4.gap-3 img,
   .grid.grid-cols-2.md\:grid-cols-4.gap-3 .aspect-\[4\/3\] {
-    max-height: 110px;
+    max-height: 88px;
   }
 
   .grid.grid-cols-2.md\:grid-cols-4.gap-3 .col-span-2.row-span-2 img {
-    max-height: 180px;
+    max-height: 140px;
   }
 
   .group.bg-card.rounded-3xl {
-    padding: 1.25rem !important;
+    padding: 1rem !important;
   }
 
-  /* Franqueado — seções e formulário */
-  #hero-investidor h1 {
-    font-size: 1.35rem !important;
-    line-height: 1.15 !important;
-  }
-
-  #hero-investidor p.text-lg {
-    font-size: 0.8125rem !important;
-    line-height: 1.55 !important;
-  }
-
-  #hero-investidor .text-xs {
-    font-size: 0.55rem !important;
-    letter-spacing: 0.2em !important;
-    padding: 0.35rem 0.65rem !important;
-  }
-
+  /* Franqueado — seções e formulário (hero ajustado abaixo no bloco mobile) */
   section[style*="hsl(0,0%,3%)"] h2.text-3xl,
   section[style*="hsl(0,0%,3%)"] .text-3xl {
-    font-size: 1.35rem !important;
-    line-height: 1.2 !important;
+    font-size: var(--section-h2, 1.05rem) !important;
+    line-height: 1.12 !important;
   }
 
   section[style*="hsl(0,0%,3%)"] p.text-lg {
-    font-size: 0.8125rem !important;
-    line-height: 1.55 !important;
+    font-size: var(--text-body, 0.75rem) !important;
+    line-height: 1.5 !important;
   }
 
   h2.text-3xl.md\:text-5xl {
-    font-size: 1.35rem !important;
-    line-height: 1.2 !important;
+    font-size: var(--section-h2, 1.05rem) !important;
+    line-height: 1.12 !important;
   }
 
   p.text-lg.leading-relaxed {
-    font-size: 0.8125rem !important;
-    line-height: 1.55 !important;
+    font-size: var(--text-body, 0.75rem) !important;
+    line-height: 1.5 !important;
   }
 
   .text-\[15px\] {
-    font-size: 0.8125rem !important;
+    font-size: var(--text-body, 0.75rem) !important;
   }
 
   /* Franqueado — cards parceiro centralizados */
@@ -1373,7 +1991,7 @@ section img[alt="Grupo Alvim restaurante"],
 
   /* Linha do tempo */
   .site-timeline-section h2 {
-    font-size: 1.35rem !important;
+    font-size: var(--section-h2, 1.05rem) !important;
   }
 
   .site-timeline-section .text-xs {
@@ -1381,18 +1999,47 @@ section img[alt="Grupo Alvim restaurante"],
     letter-spacing: 0.22em !important;
   }
 
-  .site-timeline-year {
-    font-size: 0.85rem !important;
-    min-width: 3.25rem !important;
-    height: 3.25rem !important;
+  .site-timeline-year,
+  .site-timeline-year.w-16,
+  .site-timeline-year.md\:w-20 {
+    width: 2rem !important;
+    height: 2rem !important;
+    min-width: 2rem !important;
+    max-width: 2rem !important;
+    border-radius: 0.55rem !important;
+    border-width: 1px !important;
+    box-shadow: 0 3px 10px hsl(25 95% 53% / 0.12) !important;
+  }
+
+  .site-timeline-year span,
+  .site-timeline-year .text-base,
+  .site-timeline-year .md\:text-lg {
+    font-size: 0.58rem !important;
+    letter-spacing: -0.02em;
+  }
+
+  .site-timeline-item {
+    gap: 0.55rem !important;
+  }
+
+  .site-timeline-line {
+    min-height: 1.75rem !important;
+    margin-top: 0.3rem !important;
+  }
+
+  .site-timeline-item:hover .site-timeline-year {
+    transform: scale(1.04);
   }
 
   .site-timeline-card {
-    padding: 1rem !important;
+    padding: 0.65rem 0.7rem !important;
+    margin-bottom: 0.55rem !important;
+    top: 0 !important;
   }
 
   .site-timeline-card p {
-    font-size: 0.8rem !important;
+    font-size: 0.72rem !important;
+    line-height: 1.5 !important;
   }
 
   /* Modal lojas — endereços e contato */
@@ -1475,14 +2122,19 @@ section img[alt="Grupo Alvim restaurante"],
     font-size: 0.75rem !important;
   }
 
+  .site-footer .footer-copyright {
+    padding-top: 0.6rem !important;
+    padding-bottom: 0.85rem !important;
+  }
+
   .site-footer .footer-copyright p {
     font-size: 0.58rem !important;
   }
 
   /* Títulos de seção (Espaços que nos inspiram, Nossos Restaurantes, etc.) */
   .font-display.text-4xl.md\:text-6xl {
-    font-size: 1.35rem !important;
-    line-height: 1.15 !important;
+    font-size: var(--section-display, 1.15rem) !important;
+    line-height: 1.12 !important;
   }
 
   section .text-xs.tracking-\[0\.4em\] {
@@ -1493,39 +2145,275 @@ section img[alt="Grupo Alvim restaurante"],
 
   section .text-center.mb-16,
   section .text-center.mb-20 {
-    margin-bottom: 2rem !important;
+    margin-bottom: 1.25rem !important;
   }
 
-  /* Seções padding */
+  /* Seções padding — typography-responsive também aplica; reforço aqui */
+  #root section.py-24,
+  #root section.py-20,
   section.py-24,
   section.py-20 {
-    padding-top: 3rem !important;
-    padding-bottom: 3rem !important;
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  /* Hero Sobre — mobile: faixa compacta, texto centrado na imagem */
+  .min-h-screen > section.min-h-\[80vh\]:first-of-type {
+    min-height: 48svh !important;
+    min-height: 48dvh !important;
+    max-height: 52svh !important;
+    max-height: 52dvh !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding-top: calc(3.85rem + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: 1.15rem !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  #hero-investidor {
+    min-height: 48svh !important;
+    min-height: 48dvh !important;
+    max-height: 52svh !important;
+    max-height: 52dvh !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding-top: calc(3.85rem + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: 1.15rem !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  .min-h-screen > section.min-h-\[80vh\]:first-of-type > .absolute.inset-0,
+  #hero-investidor > .absolute.inset-0 {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    overflow: hidden !important;
+  }
+
+  /* Sobre — prioriza topo, corta mais embaixo */
+  .site-page-hero-img--sobre,
+  .min-h-screen > section.min-h-\[80vh\]:first-of-type > .absolute.inset-0 img,
+  .min-h-screen > section.min-h-\[80vh\]:first-of-type img[alt="Sobre o Grupo Alvim"] {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 28% !important;
+    transform: none !important;
+    transform-origin: center 28% !important;
+  }
+
+  /* Franqueado — mescla natural no mobile */
+  #hero-investidor > .absolute.inset-0.site-investidor-split {
+    display: block !important;
+  }
+
+  #hero-investidor .site-investidor-split-pane {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    flex: none !important;
+  }
+
+  #hero-investidor .site-investidor-split-pane--left {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      #000 32%,
+      rgba(0, 0, 0, 0.75) 48%,
+      transparent 70%
+    ) !important;
+    mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      #000 32%,
+      rgba(0, 0, 0, 0.75) 48%,
+      transparent 70%
+    ) !important;
+  }
+
+  #hero-investidor .site-investidor-split-pane--right {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 36%,
+      rgba(0, 0, 0, 0.55) 55%,
+      #000 70%,
+      #000 100%
+    ) !important;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 36%,
+      rgba(0, 0, 0, 0.55) 55%,
+      #000 70%,
+      #000 100%
+    ) !important;
+  }
+
+  #hero-investidor > .absolute.inset-0 img {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  #hero-investidor .site-page-hero-img--investidor {
+    object-position: center 48% !important;
+    transform: none !important;
+  }
+
+  #hero-investidor .site-page-hero-img--investidor-pp {
+    object-position: 58% 28% !important;
+    transform: scale(0.7) !important;
+    transform-origin: 82% 30% !important;
+  }
+
+  /* Overlay mais escuro no mobile — texto legível como no desktop */
+  .min-h-screen > section.min-h-\[80vh\]:first-of-type > .absolute.inset-0 > .absolute.inset-0 {
+    background: linear-gradient(
+        180deg,
+        hsl(0 0% 0% / 0.45) 0%,
+        hsl(0 0% 0% / 0.62) 42%,
+        hsl(0 0% 0% / 0.88) 100%
+      ),
+      linear-gradient(
+        90deg,
+        hsl(0 0% 0% / 0.88) 0%,
+        hsl(0 0% 0% / 0.62) 55%,
+        hsl(0 0% 0% / 0.38) 100%
+      ) !important;
+  }
+
+  /* Overlay Franqueado — legibilidade no mobile */
+  #hero-investidor > .absolute.inset-0 > .absolute.inset-0 {
+    background: linear-gradient(
+        180deg,
+        hsl(0 0% 0% / 0.45) 0%,
+        hsl(0 0% 0% / 0.58) 42%,
+        hsl(0 0% 0% / 0.85) 100%
+      ),
+      linear-gradient(
+        90deg,
+        hsl(0 0% 0% / 0.88) 0%,
+        hsl(0 0% 0% / 0.55) 55%,
+        hsl(0 0% 0% / 0.35) 100%
+      ) !important;
+  }
+
+  .min-h-screen > section.min-h-\[80vh\]:first-of-type > .relative.z-10 {
+    position: relative !important;
+    z-index: 10 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  .min-h-\[80vh\] h1.text-4xl {
+    font-size: clamp(1.1rem, 4.8vw + 0.3rem, 1.38rem) !important;
+    line-height: 1.14 !important;
+    margin-bottom: 0.35rem !important;
+    margin-top: 0 !important;
+  }
+
+  #hero-investidor > .relative.z-10 {
+    position: relative !important;
+    z-index: 10 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  #hero-investidor .text-xs.tracking-\[0\.4em\] {
+    font-size: 0.52rem !important;
+    letter-spacing: 0.16em !important;
+    padding: 0.3rem 0.6rem !important;
+    margin-bottom: 0.65rem !important;
+    margin-top: 0 !important;
+    display: inline-block !important;
+  }
+
+  #hero-investidor h1 {
+    font-size: clamp(1.1rem, 4.8vw + 0.3rem, 1.4rem) !important;
+    line-height: 1.14 !important;
+    margin-bottom: 0.35rem !important;
+    margin-top: 0 !important;
+  }
+
+  #hero-investidor p.text-lg {
+    font-size: 0.8125rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .min-h-\[80vh\] .text-xs.tracking-\[0\.4em\] {
+    font-size: 0.52rem !important;
+    letter-spacing: 0.16em !important;
+    padding: 0.3rem 0.6rem !important;
+    margin-bottom: 0.65rem !important;
+    margin-top: 0 !important;
+    display: inline-block !important;
   }
 
   /* Botão enviar formulário */
   form button[type="submit"].rounded-full,
   button[type="submit"].w-full.bg-primary {
-    padding: 0.65rem 1.25rem !important;
-    font-size: 0.7rem !important;
+    padding: 0.55rem 1rem !important;
+    font-size: 0.65rem !important;
     letter-spacing: 0.08em !important;
     min-height: unset !important;
+  }
+
+  /* Formulário — campos menores */
+  form input,
+  form textarea,
+  form select,
+  form label {
+    font-size: 0.8125rem !important;
+  }
+
+  form .space-y-6 > * + * {
+    margin-top: 1rem !important;
+  }
+
+  form .rounded-2xl,
+  form .rounded-3xl {
+    padding: 1rem !important;
   }
 }
 
 @media (max-width: 380px) {
   .site-header-logo {
-    height: 2.35rem !important;
-    max-width: 140px !important;
+    height: 2.4rem !important;
+    max-width: 152px !important;
   }
 
+  .site-footer .footer-brand-logo {
+    height: 2.85rem !important;
+    max-width: 175px !important;
+  }
+
+  #root #inicio h1,
   #inicio h1 {
-    font-size: 1.35rem !important;
+    font-size: 1.1rem !important;
   }
 
   #inicio a.rounded-full {
-    font-size: 0.62rem !important;
-    padding: 0.5rem 0.85rem !important;
+    font-size: 0.58rem !important;
+    padding: 0.45rem 0.75rem !important;
     width: auto !important;
     justify-content: flex-start;
   }

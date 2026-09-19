@@ -85,6 +85,15 @@ const replacements = [
     'style:{height:"480px",width:"100%"}',
     'style:{height:"100%",width:"100%"}',
   ],
+  // Carto free basemaps now watermark "API KEY REQUIRED" — Esri light gray (no key, same pale look)
+  [
+    'm.jsx(Yk,{attribution:\'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>\',url:"https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",noWrap:!0,bounds:Eg})',
+    'm.jsx(Yk,{attribution:\'Tiles © <a href="https://www.esri.com/">Esri</a>\',url:"https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",noWrap:!0,bounds:Eg}),m.jsx(Yk,{url:"https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",opacity:1,noWrap:!0,bounds:Eg,interactive:!1})',
+  ],
+  [
+    'm.jsx(Yk,{attribution:\'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>\',url:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",noWrap:!0,bounds:Eg})',
+    'm.jsx(Yk,{attribution:\'Tiles © <a href="https://www.esri.com/">Esri</a>\',url:"https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",noWrap:!0,bounds:Eg}),m.jsx(Yk,{url:"https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",opacity:1,noWrap:!0,bounds:Eg,interactive:!1})',
+  ],
   [
     'u.to===s.pathname?setTimeout(p,250):null};return m.jsxs("nav"',
     'if(u.to===s.pathname){p()}else if(u.scroll){window.scrollTo({top:0,behavior:"auto"});window.gaRunScroll&&window.gaRunScroll()}};return m.jsxs("nav"',

@@ -38,14 +38,15 @@ nav {
 nav .site-mobile-nav {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
+  align-items: center;
   width: 100%;
+  text-align: center;
 }
 
 nav .site-mobile-nav .site-nav-link {
   display: block !important;
   width: 100% !important;
-  text-align: left;
+  text-align: center !important;
   padding-top: 0.75rem !important;
   padding-bottom: 0.75rem !important;
   font-size: 0.9375rem !important;
@@ -98,6 +99,285 @@ nav .max-w-7xl {
   object-fit: contain;
   object-position: left center;
   display: block;
+}
+
+/* Header levemente espelhado — sem linha dura */
+.site-header {
+  background: rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(18px) saturate(1.45) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.45) !important;
+  border-bottom: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+.site-header--scrolled {
+  background: rgba(255, 255, 255, 0.58) !important;
+  backdrop-filter: blur(20px) saturate(1.35) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.35) !important;
+  border-bottom: none !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 6px 20px rgba(0, 0, 0, 0.06) !important;
+}
+
+.site-header--top .site-nav-link {
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  font-weight: 600;
+}
+
+.site-header--top .site-nav-link:hover,
+.site-header--top .site-nav-link.is-active {
+  color: #ff9a4a !important;
+}
+
+.site-header--top .site-menu-toggle {
+  color: #fff !important;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+}
+
+.site-header--top .site-header-logo {
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.4));
+}
+
+.site-header--scrolled .site-nav-link {
+  color: rgba(24, 24, 24, 0.9) !important;
+  text-shadow: none;
+  font-weight: 600;
+}
+
+.site-header--scrolled .site-nav-link:hover,
+.site-header--scrolled .site-nav-link.is-active {
+  color: hsl(25 95% 45%) !important;
+}
+
+.site-header--scrolled .site-menu-toggle {
+  color: rgba(24, 24, 24, 0.92) !important;
+  filter: none;
+}
+
+.site-header--scrolled .site-header-logo {
+  filter: none;
+}
+
+/* Stats — fundo limpo com brilho laranja */
+.site-stats-section {
+  isolation: isolate;
+  background: #0c0a08 !important;
+}
+
+.site-stats-bg {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 20%, rgba(242, 107, 28, 0.22), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 80%, rgba(255, 140, 50, 0.12), transparent 50%),
+    linear-gradient(145deg, #120e0b 0%, #1a120c 45%, #0d0b09 100%) !important;
+}
+
+/* Hero das páginas /sobre e /franqueado */
+.site-page-hero {
+  min-height: 100svh !important;
+}
+
+.site-page-hero-img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  object-fit: cover !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+/* Sobre: prioriza o topo e corta mais embaixo */
+.site-page-hero-img--sobre {
+  object-position: center 30% !important;
+}
+
+.site-page-hero-img--investidor {
+  object-position: center 52% !important;
+}
+
+.site-page-hero-img--investidor-pp {
+  object-position: 58% 30% !important;
+  transform: scale(0.68) !important;
+  transform-origin: 82% 32% !important;
+}
+
+/* Investidor: mescla natural BK ↔ Popeyes (sem linha de divisão) */
+.site-investidor-split {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+}
+
+.site-investidor-split-pane {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  flex: none !important;
+}
+
+.site-investidor-split-pane--left {
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    #000 38%,
+    rgba(0, 0, 0, 0.85) 50%,
+    rgba(0, 0, 0, 0.35) 60%,
+    transparent 74%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    #000 38%,
+    rgba(0, 0, 0, 0.85) 50%,
+    rgba(0, 0, 0, 0.35) 60%,
+    transparent 74%
+  );
+}
+
+.site-investidor-split-pane--right {
+  z-index: 2;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 40%,
+    rgba(0, 0, 0, 0.3) 52%,
+    rgba(0, 0, 0, 0.8) 64%,
+    #000 74%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 40%,
+    rgba(0, 0, 0, 0.3) 52%,
+    rgba(0, 0, 0, 0.8) 64%,
+    #000 74%,
+    #000 100%
+  );
+}
+
+.site-investidor-split-pane img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+/* Menos zoom no Popeyes — letreiro e loja legíveis */
+.site-investidor-split-pane--right img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: 58% 30% !important;
+  transform: scale(0.68) !important;
+  transform-origin: 82% 32% !important;
+}
+
+.site-investidor-split > .absolute.inset-0 {
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Início: desce o Popeyes para o letreiro ficar abaixo do header */
+#inicio img[src*="Popeyes"] {
+  object-fit: cover !important;
+  object-position: center 48% !important;
+  transform: scale(0.92) translateY(6%) !important;
+  transform-origin: center center !important;
+}
+
+#inicio .absolute.inset-0:has(img[src*="Popeyes"]) {
+  overflow: hidden !important;
+  background: #0a0a0a;
+}
+
+.site-page-hero .relative.z-10 {
+  padding-bottom: 3.5rem;
+}
+
+.site-page-hero .relative.z-10 h1 {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.site-page-hero .relative.z-10 p {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Mapa: sem balão do Leaflet — só o modal */
+.leaflet-popup,
+.leaflet-tooltip {
+  display: none !important;
+}
+
+/* Cue de scroll discreto — Início / Sobre / Investidor */
+.site-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.6rem;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.25s ease, opacity 0.25s ease;
+  opacity: 0.85;
+}
+
+.site-scroll-cue:hover {
+  color: rgba(255, 255, 255, 0.78);
+  background: transparent;
+  border: none;
+  opacity: 1;
+}
+
+.site-scroll-cue-line {
+  display: block;
+  width: 1px;
+  height: 2rem;
+  background: rgba(255, 255, 255, 0.45);
+  transform-origin: top center;
+  animation: site-scroll-bounce 1.6s ease-in-out infinite;
+}
+
+.site-scroll-cue svg {
+  display: none;
+}
+
+@keyframes site-scroll-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 0.85;
+  }
+}
+
+/* Início: desce o enquadramento para não cortar o topo */
+#inicio img[alt="Grupo Alvim restaurante"] {
+  object-position: center 36% !important;
 }
 
 @media (max-width: 767px) {
@@ -347,37 +627,107 @@ nav .md\:hidden .site-nav-link.is-active {
   }
 }
 
+/* Pins com ícone BK / Popeyes */
+.leaflet-marker-icon.site-store-pin {
+  background: transparent !important;
+  border: none !important;
+}
+
+.site-store-pin-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 36px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.site-store-pin-icon {
+  width: 34px;
+  height: 34px;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  border-radius: 10px;
+  background: transparent;
+}
+
+.site-store-pin-wrap--bk .site-store-pin-icon {
+  border-radius: 10px;
+}
+
+.site-store-pin-wrap--pp .site-store-pin-icon {
+  border-radius: 50%;
+}
+
+.site-store-pin-tail {
+  width: 0;
+  height: 0;
+  margin-top: -1px;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #f26b1c;
+}
+
+.site-store-pin-wrap--pp .site-store-pin-tail {
+  border-top-color: #ff7900;
+}
+
 @media (max-width: 1023px) {
   #nossas-lojas-mapa .leaflet-marker-icon.site-store-pin {
-    width: 18px !important;
-    height: 24px !important;
-    margin-left: -9px !important;
-    margin-top: -24px !important;
+    width: 28px !important;
+    height: 34px !important;
+    margin-left: -14px !important;
+    margin-top: -34px !important;
   }
 
-  #nossas-lojas-mapa .leaflet-marker-icon.site-store-pin svg {
-    width: 18px !important;
-    height: 24px !important;
-    display: block;
+  #nossas-lojas-mapa .site-store-pin-wrap {
+    width: 28px;
+  }
+
+  #nossas-lojas-mapa .site-store-pin-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+  }
+
+  #nossas-lojas-mapa .site-store-pin-tail {
+    border-left-width: 5px;
+    border-right-width: 5px;
+    border-top-width: 8px;
   }
 }
 
 @media (max-width: 767px) {
   #nossas-lojas-mapa {
-    height: 180px;
+    height: 260px;
     margin-bottom: 1.25rem !important;
   }
 
-  #nossas-lojas-mapa .leaflet-marker-icon.site-store-pin {
-    width: 16px !important;
-    height: 21px !important;
-    margin-left: -8px !important;
-    margin-top: -21px !important;
+  #nossas-lojas-mapa .leaflet-container {
+    width: 100% !important;
   }
 
-  #nossas-lojas-mapa .leaflet-marker-icon.site-store-pin svg {
-    width: 16px !important;
-    height: 21px !important;
+  #nossas-lojas-mapa .leaflet-marker-icon.site-store-pin {
+    width: 24px !important;
+    height: 30px !important;
+    margin-left: -12px !important;
+    margin-top: -30px !important;
+  }
+
+  #nossas-lojas-mapa .site-store-pin-wrap {
+    width: 24px;
+  }
+
+  #nossas-lojas-mapa .site-store-pin-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+  }
+
+  #nossas-lojas-mapa .site-store-pin-tail {
+    border-left-width: 5px;
+    border-right-width: 5px;
+    border-top-width: 7px;
   }
 
   #nossas-lojas-mapa .leaflet-control-zoom {
@@ -998,7 +1348,13 @@ section img[alt="Grupo Alvim restaurante"] {
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
-    object-position: center !important;
+    object-position: center 34% !important;
+  }
+
+  #inicio img[src*="Popeyes"] {
+    object-position: center 46% !important;
+    transform: scale(0.94) translateY(5%) !important;
+    transform-origin: center center !important;
   }
 
   nav > div,
@@ -1530,27 +1886,82 @@ section img[alt="Grupo Alvim restaurante"] {
     overflow: hidden !important;
   }
 
-  /* Sobre — recorte no trecho esquerdo (Home of the Whopper + salão) */
+  /* Sobre — prioriza topo, corta mais embaixo */
+  .site-page-hero-img--sobre,
   .min-h-screen > section.min-h-\[80vh\]:first-of-type > .absolute.inset-0 img,
   .min-h-screen > section.min-h-\[80vh\]:first-of-type img[alt="Sobre o Grupo Alvim"] {
     width: 100% !important;
     height: 100% !important;
     min-height: 100% !important;
     object-fit: cover !important;
-    object-position: 20% 46% !important;
-    transform: scale(1.55) !important;
-    transform-origin: 20% 46% !important;
+    object-position: center 28% !important;
+    transform: none !important;
+    transform-origin: center 28% !important;
   }
 
-  /* Franqueado — foto diferente, recorte central */
+  /* Franqueado — mescla natural no mobile */
+  #hero-investidor > .absolute.inset-0.site-investidor-split {
+    display: block !important;
+  }
+
+  #hero-investidor .site-investidor-split-pane {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    flex: none !important;
+  }
+
+  #hero-investidor .site-investidor-split-pane--left {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      #000 32%,
+      rgba(0, 0, 0, 0.75) 48%,
+      transparent 70%
+    ) !important;
+    mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      #000 32%,
+      rgba(0, 0, 0, 0.75) 48%,
+      transparent 70%
+    ) !important;
+  }
+
+  #hero-investidor .site-investidor-split-pane--right {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 36%,
+      rgba(0, 0, 0, 0.55) 55%,
+      #000 70%,
+      #000 100%
+    ) !important;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 36%,
+      rgba(0, 0, 0, 0.55) 55%,
+      #000 70%,
+      #000 100%
+    ) !important;
+  }
+
   #hero-investidor > .absolute.inset-0 img {
     width: 100% !important;
     height: 100% !important;
     min-height: 100% !important;
     object-fit: cover !important;
-    object-position: center 38% !important;
-    transform: scale(1.2) !important;
-    transform-origin: center 38% !important;
+  }
+
+  #hero-investidor .site-page-hero-img--investidor {
+    object-position: center 48% !important;
+    transform: none !important;
+  }
+
+  #hero-investidor .site-page-hero-img--investidor-pp {
+    object-position: 58% 28% !important;
+    transform: scale(0.7) !important;
+    transform-origin: 82% 30% !important;
   }
 
   /* Overlay mais escuro no mobile — texto legível como no desktop */
