@@ -24,7 +24,8 @@ app.use(
           filePath.endsWith("typography-responsive.css") ||
           filePath.endsWith("legal.css") ||
           filePath.endsWith("impact.css") ||
-          filePath.endsWith("estudio.css")
+          filePath.endsWith("estudio.css") ||
+          filePath.endsWith("impacto.css")
         ) {
           res.setHeader("Cache-Control", "no-cache");
         }

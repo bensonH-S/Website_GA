@@ -37,7 +37,7 @@
   ];
 
   var meta = {
-    home: ["Grupo Alvim | Holding empresarial", "Holding empresarial que integra operações de grande escala, infraestrutura própria e tecnologia desenvolvida para a gestão."],
+    home: ["Grupo Alvim | R$ 200 milhões em 24 meses", "Holding que administra Burger King e Popeyes. R$ 200 milhões de faturamento nos últimos 24 meses."],
     holding: ["A Holding | Grupo Alvim", "Posicionamento, governança operacional e estrutura do Grupo Alvim."],
     infra: ["Infraestrutura | Grupo Alvim", "Infraestrutura corporativa, tecnológica e operacional que sustenta as unidades administradas pelo Grupo Alvim."],
     operacoes: ["Operações | Grupo Alvim", "Burger King e Popeyes como operações administradas pelo Grupo Alvim no Distrito Federal, em Goiás e em Minas Gerais."],
@@ -120,7 +120,7 @@
             '<a href="/lojas">Unidades</a>' +
             '<a href="/contato">Contato</a>' +
           "</div>" +
-          '<a href="mailto:felipe@grupoalvim.com.br">felipe@grupoalvim.com.br</a>' +
+          '<a href="mailto:contato@grupoalvim.com.br">contato@grupoalvim.com.br</a>' +
         "</div>" +
         '<p class="gx-copy"><span>© 2026 Grupo Alvim · Brasília</span></p>' +
       "</footer>"
@@ -149,8 +149,8 @@
   function counters() {
     return (
       '<dl class="gx-stats gx-counters">' +
-        '<div><dd data-count="20" data-prefix="+">+20</dd><dt>Restaurantes</dt></div>' +
-        '<div><dd data-count="2008">2008</dd><dt>Fundação</dt></div>' +
+        '<div><dd data-count="200">200</dd><dt>R$ milhões em 24 meses</dt></div>' +
+        '<div><dd data-count="5">5</dd><dt>R$ milhões em infraestrutura e tecnologia</dt></div>' +
         '<div><dd data-count="400" data-prefix="+">+400</dd><dt>Colaboradores</dt></div>' +
         '<div><dd data-count="2" data-prefix="0">02</dd><dt>Marcas</dt></div>' +
       "</dl>"
@@ -199,75 +199,127 @@
 
   function home() {
     return (
-      '<section class="gx-hero" id="conteudo-principal">' +
-        '<div class="gx-hero-copy">' +
-          kicker("Holding empresarial · Brasília") +
-          "<h1>Construindo operações de excelência. Desenvolvendo tecnologia para o futuro.</h1>" +
-          '<p class="gx-lead">O Grupo Alvim é uma holding empresarial que integra grandes operações, infraestrutura própria e inteligência tecnológica para transformar gestão em eficiência, inovação e crescimento sustentável.</p>' +
+      '<section class="gx-cinema" id="conteudo-principal">' +
+        '<figure class="gx-cinema-shot">' +
+          '<img src="/assets/impact/hero.jpg" width="1600" height="1078" alt="Fachada noturna de unidade Burger King administrada pelo Grupo Alvim" fetchpriority="high">' +
+        "</figure>" +
+        '<div class="gx-cinema-veil" aria-hidden="true"></div>' +
+        '<div class="gx-cinema-copy">' +
+          kicker("Grupo Alvim · Brasília") +
+          '<p class="gx-meter" aria-label="Faturamento de R$ 200 milhões nos últimos 24 meses">' +
+            '<span class="gx-meter-kicker">Faturamento</span>' +
+            '<span class="gx-meter-row">' +
+              '<span class="gx-meter-currency">R$</span>' +
+              '<strong class="gx-meter-value" data-count="200" data-duration="1700">0</strong>' +
+            "</span>" +
+            '<span class="gx-meter-unit">milhões<br>últimos 24 meses</span>' +
+            '<span class="gx-meter-line" aria-hidden="true"></span>' +
+          "</p>" +
+          "<h1>Operação em escala.<br>Experiência em cada casa.</h1>" +
+          '<p class="gx-lead">Holding que administra Burger King e Popeyes no Distrito Federal, em Goiás e em Minas Gerais.</p>' +
           '<div class="gx-actions">' +
-            '<a class="gx-btn gx-btn-ember" href="/holding">Conhecer a holding</a>' +
-            '<a class="gx-btn gx-btn-ghost" href="/tecnologia">Ver a tecnologia</a>' +
+            '<a class="gx-btn gx-btn-ember" href="#numeros">Ver os números</a>' +
+            '<a class="gx-btn gx-btn-ghost" href="/contato">Fale conosco</a>' +
           "</div>" +
         "</div>" +
-        '<figure class="gx-hero-shot"><img src="/assets/bk-fachada-noite.jpg" alt="Fachada de unidade administrada pelo Grupo Alvim"></figure>' +
-        '<div class="gx-hero-veil" aria-hidden="true"></div>' +
+        '<a class="gx-scrollhint" href="#numeros"><span>Rolar</span><i></i></a>' +
       "</section>" +
-      '<section class="gx-section">' +
-        '<div class="gx-wrap">' +
-          kicker("Escala da operação") +
-          counters() +
+      '<section class="gx-scrollnum" id="numeros" data-scrollnum>' +
+        '<p class="gx-sr">R$ 200 milhões de faturamento nos últimos 24 meses. R$ 5 milhões investidos em infraestrutura, tecnologia e inteligência empresarial. +400 colaboradores. Fundação em 2008. 02 marcas: Burger King e Popeyes.</p>' +
+        '<div class="gx-scrollnum-sticky">' +
+          '<p class="gx-kicker" data-sn-kicker>01 — Faturamento</p>' +
+          '<p class="gx-scrollnum-value" data-sn-value>200</p>' +
+          '<p class="gx-scrollnum-unit" data-sn-unit>R$ milhões</p>' +
+          '<h2 data-sn-title>de faturamento nos últimos 24 meses.</h2>' +
+          '<div class="gx-scrollnum-progress" aria-hidden="true"><span data-sn-bar></span></div>' +
+          '<ol class="gx-scrollnum-dots" data-sn-dots>' +
+            "<li>01</li><li>02</li><li>03</li><li>04</li><li>05</li>" +
+          "</ol>" +
         "</div>" +
       "</section>" +
-      '<section class="gx-section is-alt">' +
+      '<section class="gx-section gx-brands-intro" id="marcas">' +
+        '<div class="gx-wrap gx-head">' +
+          kicker("Marcas") +
+          "<h2>Duas marcas globais. Uma operação.</h2>" +
+          '<p class="gx-lead">O grupo administra Burger King e Popeyes. O padrão é o mesmo: equipe, processo e casa.</p>' +
+        "</div>" +
+        '<div class="gx-brandwall">' +
+          '<article>' +
+            '<img class="gx-brandwall-photo" src="/assets/impact/bk.jpg" width="1200" height="688" alt="Fachada de unidade Burger King administrada pelo Grupo Alvim" loading="lazy" decoding="async">' +
+            '<div class="gx-brandwall-copy">' +
+              '<img class="gx-brandwall-logo" src="/assets/impact/bk-logo.png" alt="Burger King">' +
+              "<h3>Burger King</h3>" +
+              "<p>Operação administrada pelo Grupo Alvim no Distrito Federal, em Goiás e em Minas Gerais.</p>" +
+              '<a class="gx-btn gx-btn-ghost" href="/operacoes">Ver as operações</a>' +
+            "</div>" +
+          "</article>" +
+          '<article>' +
+            '<img class="gx-brandwall-photo" src="/assets/impact/popeyes.jpg" width="1200" height="958" alt="Unidade Popeyes administrada pelo Grupo Alvim" loading="lazy" decoding="async">' +
+            '<div class="gx-brandwall-copy">' +
+              '<img class="gx-brandwall-logo is-popeyes" src="/assets/impact/popeyes-logo.png" alt="Popeyes">' +
+              "<h3>Popeyes</h3>" +
+              "<p>Operação administrada pelo Grupo Alvim, com unidade em Valparaíso de Goiás.</p>" +
+              '<a class="gx-btn gx-btn-ghost" href="/lojas">Ver as unidades</a>' +
+            "</div>" +
+          "</article>" +
+        "</div>" +
+      "</section>" +
+      '<section class="gx-section is-alt" id="presenca">' +
+        '<div class="gx-wrap">' +
+          kicker("Presença") +
+          "<h2>O Distrito Federal é a base.</h2>" +
+          '<p class="gx-lead">Goiás e Minas Gerais seguem na rota. Taquari acabou de abrir. Trindade ainda vai abrir.</p>' +
+          '<div class="gx-territory">' +
+            "<article><span>DF</span><b>DF</b><h3>Distrito Federal</h3><p>Coração da operação, onde o grupo nasceu.</p></article>" +
+            "<article><span>GO</span><b>GO</b><h3>Goiás</h3><p>Valparaíso e Caldas Novas.</p></article>" +
+            "<article><span>MG</span><b>MG</b><h3>Minas Gerais</h3><p>Unaí.</p></article>" +
+          "</div>" +
+          '<p class="gx-actions"><a class="gx-btn gx-btn-ghost" href="/lojas">Ver as unidades no mapa</a></p>' +
+        "</div>" +
+      "</section>" +
+      '<section class="gx-section" id="cultura">' +
         '<div class="gx-wrap gx-split">' +
           "<div>" +
-            kicker("A holding") +
-            "<h2>Gestão empresarial, operação e tecnologia no mesmo grupo.</h2>" +
-            '<p class="gx-lead">O Grupo Alvim administra operações Burger King e Popeyes e desenvolve a estrutura necessária para sustentar equipes, processos e crescimento.</p>' +
-            '<p class="gx-actions"><a class="gx-btn gx-btn-ghost" href="/holding">A Holding</a></p>' +
+            kicker("Cultura") +
+            "<h2>Gente que sustenta o padrão.</h2>" +
+            '<p class="gx-lead">+400 colaboradores. A mesma exigência no balcão, no escritório e na tecnologia.</p>' +
+            '<ul class="gx-pills">' +
+              "<li>Transparência</li><li>Responsabilidade</li><li>Respeito</li><li>Ética</li><li>Inclusão</li><li>Excelência</li>" +
+            "</ul>" +
+            '<div class="gx-careers">' +
+              "<h3>Carreiras</h3>" +
+              "<p>Quer construir com o grupo? Escreva pelo canal institucional.</p>" +
+              '<a class="gx-btn gx-btn-ember" href="/contato">Entrar em contato</a>' +
+            "</div>" +
           "</div>" +
-          '<figure class="gx-frame"><img src="/assets/bk-salao.png" alt="Salão de unidade administrada pelo Grupo Alvim" loading="lazy"></figure>' +
-        "</div>" +
-      "</section>" +
-      '<section class="gx-section">' +
-        '<div class="gx-wrap">' +
-          kicker("Infraestrutura") +
-          "<h2>Mais de R$ 5 milhões investidos em infraestrutura, tecnologia e inteligência empresarial.</h2>" +
-          '<ul class="gx-invest">' +
-            "<li>Infraestrutura corporativa</li>" +
-            "<li>Escritórios administrativos</li>" +
-            "<li>Estrutura tecnológica</li>" +
-            "<li>Sistemas proprietários</li>" +
-            "<li>Inteligência artificial</li>" +
-            "<li>Modernização da gestão</li>" +
-          "</ul>" +
-          '<p class="gx-actions"><a class="gx-btn gx-btn-ghost" href="/infraestrutura">Ver a infraestrutura</a></p>' +
-        "</div>" +
-      "</section>" +
-      '<section class="gx-section is-alt mx-stage">' +
-        '<div class="gx-wrap">' +
-          '<div class="mx-brand"><img src="/assets/logo-meridian.png" alt="Meridian Gestão Operacional"><div>' +
-            kicker("Tecnologia proprietária") +
-            "<h2>Quando a tecnologia do mercado não atende aos nossos padrões, desenvolvemos a nossa própria.</h2>" +
-          "</div></div>" +
-          '<p class="gx-lead">O Meridian 360° centraliza informações, automatiza processos e eleva o padrão de eficiência das operações Burger King administradas pela holding.</p>' +
-          meridianBoard() +
-          '<p class="gx-actions"><a class="gx-btn gx-btn-ghost" href="/meridian">Meridian 360°</a> <a class="gx-btn gx-btn-ghost" href="/tyron">Tyron</a></p>' +
-        "</div>" +
-      "</section>" +
-      '<section class="gx-section gx-tyron">' +
-        '<div class="gx-wrap">' +
-          kicker("Inteligência artificial nativa") +
-          "<h2>Tyron</h2>" +
-          '<p class="gx-lead">Desenvolvido para integrar o ecossistema Meridian 360° e a estrutura tecnológica da holding.</p>' +
-          '<div class="ty-field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
-          '<p class="gx-actions"><a class="gx-btn gx-btn-ghost" href="/tyron">Conhecer o Tyron</a></p>' +
+          '<figure class="gx-frame"><img src="/assets/impact/salao.jpg" width="1200" height="960" alt="Salão de unidade Burger King administrada pelo Grupo Alvim" loading="lazy" decoding="async"></figure>' +
         "</div>" +
       "</section>" +
       '<section class="gx-section is-alt">' +
-        '<div class="gx-wrap gx-head">' + kicker("Operações") + "<h2>Burger King e Popeyes, administradas como operações da holding.</h2></div>" +
-        marquee() +
-        '<div class="gx-wrap"><p class="gx-actions"><a class="gx-btn gx-btn-ghost" href="/operacoes">Ver as operações</a> <a class="gx-btn gx-btn-ghost" href="/lojas">Ver as unidades</a></p></div>' +
+        '<div class="gx-wrap">' +
+          kicker("Tecnologia") +
+          "<h2>Quando a tecnologia do mercado não atende aos nossos padrões, desenvolvemos a nossa.</h2>" +
+          '<p class="gx-lead">O Meridian 360° centraliza a gestão das operações Burger King administradas pela holding. O Tyron é a inteligência artificial nativa desse ecossistema.</p>' +
+          '<p class="gx-actions"><a class="gx-btn gx-btn-ghost" href="/meridian">Meridian 360°</a> <a class="gx-btn gx-btn-ghost" href="/tyron">Tyron</a> <a class="gx-btn gx-btn-ghost" href="/holding">A Holding</a></p>' +
+        "</div>" +
+      "</section>" +
+      '<section class="gx-section" id="contato-home">' +
+        '<div class="gx-wrap gx-contact">' +
+          "<div>" +
+            kicker("Contato") +
+            "<h2>Fale com o Grupo Alvim.</h2>" +
+            '<p class="gx-lead">Brasília · Distrito Federal</p>' +
+            '<p><a href="mailto:contato@grupoalvim.com.br">contato@grupoalvim.com.br</a></p>' +
+          "</div>" +
+          '<form class="gx-form" id="gx-contact" novalidate>' +
+            '<label>Nome<input name="name" autocomplete="name" required></label>' +
+            '<label>E-mail<input name="email" type="email" autocomplete="email" required></label>' +
+            '<label>Telefone<input name="phone" autocomplete="tel" required></label>' +
+            '<label>Mensagem<textarea name="message" rows="5"></textarea></label>' +
+            '<button class="gx-btn gx-btn-ember" type="submit">Enviar mensagem</button>' +
+            '<p class="gx-form-status" role="status" aria-live="polite"></p>' +
+          "</form>" +
+        "</div>" +
       "</section>" +
       foot()
     );
@@ -313,7 +365,7 @@
       '<section class="gx-section is-alt"><div class="gx-wrap">' +
         kicker("Infraestrutura operacional") +
         "<h2>As unidades são a base visível da operação.</h2>" +
-        '<p class="gx-lead">Mais de 20 restaurantes no Distrito Federal, em Goiás e em Minas Gerais. Taquari acabou de abrir. Trindade ainda vai abrir.</p>' +
+        '<p class="gx-lead">Unidades no Distrito Federal, em Goiás e em Minas Gerais. Taquari acabou de abrir. Trindade ainda vai abrir.</p>' +
         '<div class="gx-territory">' +
           "<article><h3>Distrito Federal</h3><p>Centro da operação.</p></article>" +
           "<article><h3>Goiás</h3><p>Valparaíso e Caldas Novas.</p></article>" +
@@ -426,7 +478,7 @@
           "<li><b>2001</b><p>Felipe Alvim começa pelos eventos e pelo negócio da família. O sonho, desde criança, era o fast food.</p></li>" +
           "<li><b>2007</b><p>A expansão no mercado de franquias já estava sendo preparada.</p></li>" +
           "<li><b>2008</b><p>O sonho vira empresa. Uma pizzaria e, em seguida, as primeiras franquias de fast food.</p></li>" +
-          "<li><b>Agora</b><p>Mais de vinte Burger King e Popeyes no Distrito Federal, em Goiás e em Minas. Taquari acabou de abrir. Trindade ainda vai.</p></li>" +
+          "<li><b>Agora</b><p>Burger King e Popeyes no Distrito Federal, em Goiás e em Minas. Taquari acabou de abrir. Trindade ainda vai.</p></li>" +
         "</ol>" +
       "</div></section>" +
       foot()
@@ -435,9 +487,9 @@
 
   function contato() {
     return (
-      pageHead("Contato", "Fale com o Grupo Alvim.", "O canal institucional é felipe@grupoalvim.com.br.") +
+      pageHead("Contato", "Fale com o Grupo Alvim.", "O canal institucional é contato@grupoalvim.com.br.") +
       '<section class="gx-section"><div class="gx-wrap gx-contact">' +
-        '<div><p class="gx-lead">Brasília · Distrito Federal</p><p><a href="mailto:felipe@grupoalvim.com.br">felipe@grupoalvim.com.br</a></p></div>' +
+        '<div><p class="gx-lead">Brasília · Distrito Federal</p><p><a href="mailto:contato@grupoalvim.com.br">contato@grupoalvim.com.br</a></p></div>' +
         '<form class="gx-form" id="gx-contact" novalidate>' +
           '<label>Nome<input name="name" autocomplete="name" required></label>' +
           '<label>E-mail<input name="email" type="email" autocomplete="email" required></label>' +
@@ -504,7 +556,7 @@
   var page = document.createElement("div");
   page.className = "gx";
   page.id = "conteudo";
-  page.innerHTML = bar() + pages[view]();
+  page.innerHTML = '<div class="gx-progress" data-progress aria-hidden="true"></div>' + bar() + pages[view]();
   document.body.appendChild(page);
 
   var header = page.querySelector(".gx-bar");
@@ -526,7 +578,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  if (!reduce && window.Lenis && window.innerWidth >= 960 && view !== "lojas") {
+  if (!reduce && window.Lenis && window.innerWidth >= 960 && view !== "lojas" && view !== "home") {
     var lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: false, autoRaf: true });
     lenis.on("scroll", onScroll);
   }
@@ -534,6 +586,8 @@
   if (view === "lojas") mountStores(page);
   if (view === "home" || view === "historia") fitHeroPhoto(page);
   animateCounts(page);
+  mountScrollNum(page);
+  mountProgress();
   mountMeridian(page);
   mountContact(page);
 
@@ -589,20 +643,22 @@
     if (!nodes.length) return;
     function paint(el, value) {
       var prefix = el.getAttribute("data-prefix") || "";
+      var suffix = el.getAttribute("data-suffix") || "";
       var shown = String(value);
       if (prefix === "0" && value < 10) shown = "0" + value;
       else if (prefix) shown = prefix + value;
-      el.textContent = shown;
+      el.textContent = shown + suffix;
     }
     function run(el) {
       var target = Number(el.getAttribute("data-count"));
+      var duration = Number(el.getAttribute("data-duration")) || 1100;
       if (reduce) {
         paint(el, target);
         return;
       }
       var start = performance.now();
       function tick(now) {
-        var progress = Math.min(1, (now - start) / 1100);
+        var progress = Math.min(1, (now - start) / duration);
         var eased = 1 - Math.pow(1 - progress, 3);
         paint(el, Math.round(target * eased));
         if (progress < 1) requestAnimationFrame(tick);
@@ -622,6 +678,116 @@
       });
     }, { threshold: 0.35 });
     nodes.forEach(function (el) { observer.observe(el); });
+  }
+
+  function mountProgress() {
+    var bar = document.querySelector("[data-progress]");
+    if (!bar || reduce) return;
+    var frame = 0;
+    function paint() {
+      frame = 0;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      bar.style.transform = "scaleX(" + progress + ")";
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(paint);
+    }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    paint();
+  }
+
+  function mountScrollNum(root) {
+    var section = root.querySelector("[data-scrollnum]");
+    if (!section) return;
+    var beats = [
+      { kicker: "01 — Faturamento", to: 200, unit: "R$ milhões", title: "de faturamento nos últimos 24 meses." },
+      { kicker: "02 — Infraestrutura", to: 5, unit: "R$ milhões", title: "investidos em infraestrutura, tecnologia e inteligência empresarial." },
+      { kicker: "03 — Pessoas", to: 400, plus: true, unit: "colaboradores", title: "na operação do grupo." },
+      { kicker: "04 — Origem", to: 2008, hold: true, unit: "fundação", title: "o ano em que o Grupo Alvim nasceu." },
+      { kicker: "05 — Marcas", to: 2, pad: true, unit: "marcas", title: "Burger King e Popeyes, administradas pelo grupo." }
+    ];
+
+    function formatBeat(beat, n) {
+      if (beat.pad) return (n < 10 ? "0" : "") + n;
+      if (beat.plus) return "+" + n;
+      return String(n);
+    }
+
+    if (reduce) {
+      section.classList.add("is-static");
+      section.innerHTML =
+        '<div class="gx-scrollnum-static">' +
+        beats.map(function (beat) {
+          return '<article><p class="gx-kicker">' + beat.kicker + '</p><p class="gx-scrollnum-value">' + formatBeat(beat, beat.to) + '</p><p class="gx-scrollnum-unit">' + beat.unit + '</p><h2>' + beat.title + '</h2></article>';
+        }).join("") +
+        "</div>";
+      return;
+    }
+
+    var kicker = section.querySelector("[data-sn-kicker]");
+    var valueEl = section.querySelector("[data-sn-value]");
+    var unitEl = section.querySelector("[data-sn-unit]");
+    var title = section.querySelector("[data-sn-title]");
+    var bar = section.querySelector("[data-sn-bar]");
+    var dots = section.querySelectorAll("[data-sn-dots] li");
+    var index = -1;
+    var frame = 0;
+    var scheduled = 0;
+
+    function animateTo(beat) {
+      cancelAnimationFrame(frame);
+      if (beat.hold) {
+        valueEl.textContent = formatBeat(beat, beat.to);
+        return;
+      }
+      var start = performance.now();
+      var duration = beat.to > 20 ? 900 : 650;
+      function tick(now) {
+        var progress = Math.min(1, (now - start) / duration);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        valueEl.textContent = formatBeat(beat, Math.round(beat.to * eased));
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+
+    function render(i, progress) {
+      if (bar) bar.style.transform = "scaleX(" + Math.max(progress, 0.04) + ")";
+      if (i === index) return;
+      index = i;
+      var beat = beats[i];
+      kicker.textContent = beat.kicker;
+      unitEl.textContent = beat.unit;
+      title.textContent = beat.title;
+      dots.forEach(function (dot, dotIndex) {
+        dot.classList.toggle("is-on", dotIndex === i);
+      });
+      valueEl.classList.remove("is-swap");
+      void valueEl.offsetWidth;
+      valueEl.classList.add("is-swap");
+      animateTo(beat);
+    }
+
+    function onScroll() {
+      scheduled = 0;
+      var rect = section.getBoundingClientRect();
+      if (rect.top > window.innerHeight * 0.45) return;
+      var total = section.offsetHeight - window.innerHeight;
+      var passed = Math.min(Math.max(-rect.top, 0), Math.max(total, 0));
+      var progress = total > 0 ? passed / total : 0;
+      var i = Math.min(beats.length - 1, Math.floor(progress * beats.length));
+      render(i, progress);
+    }
+
+    function schedule() {
+      if (!scheduled) scheduled = requestAnimationFrame(onScroll);
+    }
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    onScroll();
   }
 
   function mountStores(root) {
