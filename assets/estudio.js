@@ -41,9 +41,9 @@
     holding: ["A Holding | Grupo Alvim", "Posicionamento, governança operacional e estrutura do Grupo Alvim."],
     infra: ["Infraestrutura | Grupo Alvim", "Infraestrutura corporativa, tecnológica e operacional que sustenta as unidades administradas pelo Grupo Alvim."],
     operacoes: ["Operações | Grupo Alvim", "Burger King e Popeyes como operações administradas pelo Grupo Alvim no Distrito Federal, em Goiás e em Minas Gerais."],
-    tecnologia: ["Tecnologia | Grupo Alvim", "Autonomia tecnológica do Grupo Alvim, com o ecossistema Meridian 360° e o Tyron."],
-    meridian: ["Meridian 360° | Grupo Alvim", "Ecossistema tecnológico proprietário desenvolvido para as operações Burger King administradas pelo Grupo Alvim."],
-    tyron: ["Tyron | Grupo Alvim", "Inteligência artificial nativa, desenvolvida para integrar o ecossistema Meridian 360°."],
+    tecnologia: ["Tecnologia | Grupo Alvim", "MERIDIAN e MERIDIAN Vision: gestão e visão computacional das operações Burger King do Grupo Alvim."],
+    meridian: ["MERIDIAN | Grupo Alvim", "Plataforma de gestão do Grupo Alvim: operação, finanças e dados das lojas no mesmo lugar."],
+    tyron: ["MERIDIAN Vision | Grupo Alvim", "Visão computacional nas lojas do Grupo Alvim: atendimento, fluxo e rotinas, com alerta para a liderança."],
     historia: ["Nossa História | Grupo Alvim", "Trajetória do Grupo Alvim, de Brasília à operação de Burger King e Popeyes."],
     contato: ["Contato | Grupo Alvim", "Fale com o Grupo Alvim. Contato institucional em Brasília."],
     lojas: ["Unidades | Grupo Alvim", "Mapa das unidades Burger King e Popeyes administradas pelo Grupo Alvim."]
@@ -82,7 +82,7 @@
       ["/infraestrutura", "Infraestrutura", "infra"],
       ["/operacoes", "Operações", "operacoes"],
       ["/tecnologia", "Tecnologia", "tecnologia"],
-      ["/meridian", "Meridian 360°", "meridian"],
+      ["/meridian", "MERIDIAN", "meridian"],
       ["/historia", "Nossa História", "historia"],
       ["/contato", "Contato", "contato"]
     ];
@@ -168,18 +168,16 @@
   }
 
   var modules = [
-    ["frotas", "Gestão de frotas", "Monitoramento dos veículos utilizados nas operações do grupo, com controle sobre mobilidade e logística operacional."],
-    ["monitoramento", "Monitoramento inteligente", "Sistemas de câmeras com inteligência artificial integrada, voltados ao acompanhamento operacional."],
-    ["freelancers", "Gestão de freelancers", "Sistema proprietário para organização, controle e acompanhamento dos profissionais freelancers vinculados às operações."],
-    ["ponto", "Controle de ponto", "Tecnologia destinada ao gerenciamento de jornadas e registros de frequência."],
-    ["rh", "Recursos humanos", "Centralização dos processos de gestão de pessoas e administração das equipes."],
-    ["financeiro", "Inteligência financeira", "Sistema financeiro proprietário, desenvolvido para substituir uma solução de custo elevado que não atendia ao padrão exigido pelo grupo."]
+    ["dados", "Dados das lojas", "Vendas, caixa e movimento de cada casa entram na mesma leitura."],
+    ["integracao", "Integração", "Operação, finanças e dados ficam no mesmo fluxo."],
+    ["inteligencia", "Inteligência", "Indicadores e painéis para gestores e diretoria, com automação e IA aplicada ao negócio."],
+    ["decisao", "Decisão", "A liderança vê o que importa e age com o mesmo padrão."]
   ];
 
   function meridianBoard() {
     return (
       '<div class="mx-board">' +
-        '<div class="mx-board-top"><span>Meridian 360°</span><span>Operações Burger King · Grupo Alvim</span></div>' +
+        '<div class="mx-board-top"><span>MERIDIAN</span><span>Gestão · Grupo Alvim</span></div>' +
         '<div class="mx-board-grid">' +
           '<div class="mx-board-nav" role="tablist" aria-label="Módulos do Meridian 360°">' +
             modules.map(function (item, index) {
@@ -187,10 +185,10 @@
             }).join("") +
           "</div>" +
           '<div class="mx-board-panel" id="mx-detail" role="tabpanel">' +
-            "<p class=\"gx-kicker\">Módulo</p>" +
+            "<p class=\"gx-kicker\">Etapa</p>" +
             "<h3>" + modules[0][1] + "</h3>" +
             "<p>" + modules[0][2] + "</p>" +
-            "<p class=\"mx-scope\">Desenvolvido para as operações Burger King administradas pelo Grupo Alvim.</p>" +
+            "<p class=\"mx-scope\">Feito para as operações Burger King administradas pelo Grupo Alvim.</p>" +
           "</div>" +
         "</div>" +
       "</div>"
@@ -204,6 +202,7 @@
           '<img src="/assets/impact/hero.jpg" width="1600" height="1078" alt="Fachada noturna de unidade Burger King administrada pelo Grupo Alvim" fetchpriority="high">' +
         "</figure>" +
         '<div class="gx-cinema-veil" aria-hidden="true"></div>' +
+        '<canvas class="gx-particles" id="gx-particles" aria-hidden="true"></canvas>' +
         '<div class="gx-cinema-copy">' +
           kicker("Grupo Alvim · Brasília") +
           '<p class="gx-meter" aria-label="Faturamento de R$ 200 milhões nos últimos 24 meses">' +
@@ -295,14 +294,7 @@
           '<figure class="gx-frame"><img src="/assets/impact/salao.jpg" width="1200" height="960" alt="Salão de unidade Burger King administrada pelo Grupo Alvim" loading="lazy" decoding="async"></figure>' +
         "</div>" +
       "</section>" +
-      '<section class="gx-section is-alt">' +
-        '<div class="gx-wrap">' +
-          kicker("Tecnologia") +
-          "<h2>Quando a tecnologia do mercado não atende aos nossos padrões, desenvolvemos a nossa.</h2>" +
-          '<p class="gx-lead">O Meridian 360° centraliza a gestão das operações Burger King administradas pela holding. O Tyron é a inteligência artificial nativa desse ecossistema.</p>' +
-          '<p class="gx-actions"><a class="gx-btn gx-btn-ghost" href="/meridian">Meridian 360°</a> <a class="gx-btn gx-btn-ghost" href="/tyron">Tyron</a> <a class="gx-btn gx-btn-ghost" href="/holding">A Holding</a></p>' +
-        "</div>" +
-      "</section>" +
+      techStory(true) +
       '<section class="gx-section" id="contato-home">' +
         '<div class="gx-wrap gx-contact">' +
           "<div>" +
@@ -391,41 +383,63 @@
     );
   }
 
+  function flow(steps) {
+    return '<ol class="gx-flow">' + steps.map(function (step, index) {
+      return '<li><b>0' + (index + 1) + "</b><span>" + step + "</span></li>";
+    }).join("") + "</ol>";
+  }
+
+  function techStory(withBand) {
+    return (
+      '<section class="gx-tech"' + (withBand ? ' id="tecnologia"' : "") + ">" +
+        (withBand
+          ? '<div class="gx-wrap gx-tech-band">' +
+              kicker("Nossa tecnologia") +
+              "<h2>Alimentação em escala, com tecnologia própria.</h2>" +
+              '<p class="gx-lead">O grupo opera Burger King e Popeyes e desenvolve os sistemas que sustentam a gestão.</p>' +
+            "</div>"
+          : "") +
+        '<div class="gx-wrap gx-tech-grid">' +
+          '<article class="gx-tech-card">' +
+            kicker("MERIDIAN") +
+            "<h3>Operação, finanças e dados das lojas no mesmo lugar.</h3>" +
+            "<p>Vendas, caixa, conciliação financeira e bancária, indicadores e painéis para gestores e diretoria. Automações e IA aplicadas ao negócio.</p>" +
+            flow(["Dados das lojas", "Integração", "Inteligência", "Decisão"]) +
+          "</article>" +
+          '<article class="gx-tech-card">' +
+            kicker("MERIDIAN Vision") +
+            "<h3>Atendimento, fluxo e rotinas acompanhados em tempo real.</h3>" +
+            "<p>Visão computacional nas câmeras das lojas. Abertura, fechamento, filas e conformidade de rotinas, com alerta automático para a liderança.</p>" +
+            '<div class="gx-vision-frame" aria-hidden="true"><span></span><span></span><span></span><i></i></div>' +
+            flow(["Câmeras", "IA interpreta", "Regras operacionais", "Alerta e relatório"]) +
+          "</article>" +
+        "</div>" +
+      "</section>"
+    );
+  }
+
   function tecnologia() {
     return (
-      pageHead("Tecnologia", "A holding desenvolve o que a operação exige.", "Quando a solução disponível no mercado não atende ao padrão interno, o Grupo Alvim desenvolve a própria.") +
-      '<section class="gx-section"><div class="gx-wrap gx-split">' +
-        "<div>" +
-          kicker("Meridian 360°") +
-          "<h2>Um ambiente para centralizar a gestão operacional.</h2>" +
-          '<p class="gx-lead">O ecossistema conecta departamentos e recursos tecnológicos usados nas operações Burger King administradas pelo grupo.</p>' +
-          '<p class="gx-actions"><a class="gx-btn gx-btn-ember" href="/meridian">Abrir o Meridian 360°</a></p>' +
-        "</div>" +
-        '<div class="mx-mark"><img src="/assets/logo-meridian.png" alt="Meridian Gestão Operacional"></div>' +
-      "</div></section>" +
-      '<section class="gx-section is-alt gx-tyron"><div class="gx-wrap">' +
-        kicker("Tyron") +
-        "<h2>Inteligência artificial nativa.</h2>" +
-        '<p class="gx-lead">Desenvolvida para integrar o ecossistema Meridian 360°.</p>' +
-        '<div class="ty-field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
-        '<p class="gx-actions"><a class="gx-btn gx-btn-ghost" href="/tyron">Abrir o Tyron</a></p>' +
-      "</div></section>" +
+      pageHead("Tecnologia", "Alimentação em escala, com tecnologia própria.", "O grupo opera Burger King e Popeyes e desenvolve os sistemas que sustentam a gestão.") +
+      techStory(false) +
+      '<section class="gx-section"><div class="gx-wrap"><p class="gx-actions"><a class="gx-btn gx-btn-ember" href="/meridian">Abrir o MERIDIAN</a> <a class="gx-btn gx-btn-ghost" href="/holding">A Holding</a></p></div></section>' +
       foot()
     );
   }
 
   function meridian() {
     return (
-      pageHead("Meridian 360°", "Quando a tecnologia do mercado não atende aos nossos padrões, desenvolvemos a nossa própria.", "O Meridian 360° é o ecossistema tecnológico proprietário do Grupo Alvim. Ele centraliza informações, automatiza processos e eleva o padrão de eficiência das operações administradas pela holding.") +
+      pageHead("MERIDIAN", "Operação, finanças e dados das lojas no mesmo lugar.", "Vendas, caixa, conciliação financeira e bancária, indicadores e painéis para gestores e diretoria. Automações e IA aplicadas ao negócio.") +
       '<section class="gx-section"><div class="gx-wrap">' +
-        '<div class="mx-brand"><img src="/assets/logo-meridian.png" alt="Meridian Gestão Operacional"><p class="gx-lead">A plataforma conecta diferentes departamentos e recursos tecnológicos em um único ambiente de inteligência empresarial.</p></div>' +
+        '<div class="mx-brand"><img src="/assets/logo-meridian.png" alt="MERIDIAN"><p class="gx-lead">Os dados das lojas entram, se integram e viram decisão para gestores e diretoria.</p></div>' +
+        flow(["Dados das lojas", "Integração", "Inteligência", "Decisão"]) +
         meridianBoard() +
         '<div class="mx-cards">' +
           modules.map(function (item) {
             return '<article><h3>' + item[1] + "</h3><p>" + item[2] + "</p></article>";
           }).join("") +
         "</div>" +
-        '<p class="mx-scope">As soluções apresentadas foram desenvolvidas para as operações Burger King administradas pelo Grupo Alvim.</p>' +
+        '<p class="mx-scope">Feito para as operações Burger King administradas pelo Grupo Alvim.</p>' +
       "</div></section>" +
       foot()
     );
@@ -433,18 +447,16 @@
 
   function tyron() {
     return (
-      '<section class="gx-pagehead gx-tyron" id="conteudo-principal">' +
-        kicker("Tyron") +
-        "<h1>Inteligência artificial nativa.</h1>" +
-        '<p class="gx-lead">Desenvolvida para integrar o ecossistema Meridian 360°.</p>' +
-        '<div class="ty-field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
+      '<section class="gx-pagehead" id="conteudo-principal">' +
+        kicker("MERIDIAN Vision") +
+        "<h1>A operação acompanhada em tempo real.</h1>" +
+        '<p class="gx-lead">Visão computacional nas câmeras das lojas. Atendimento, fluxo e rotinas, com alerta automático para a liderança.</p>' +
+        '<div class="gx-vision-frame" aria-hidden="true"><span></span><span></span><span></span><i></i></div>' +
       "</section>" +
-      '<section class="gx-section"><div class="gx-wrap gx-split">' +
-        "<div>" +
-          "<h2>Um agente incorporado à estrutura tecnológica da holding.</h2>" +
-          '<p class="gx-lead">O Tyron integra o Meridian 360° e a estrutura tecnológica da holding.</p>' +
-        "</div>" +
-        '<p class="gx-actions"><a class="gx-btn gx-btn-ghost" href="/meridian">Voltar ao Meridian 360°</a></p>' +
+      '<section class="gx-section"><div class="gx-wrap">' +
+        flow(["Câmeras", "IA interpreta", "Regras operacionais", "Alerta e relatório"]) +
+        '<p class="gx-lead">Abertura, fechamento, filas e conformidade de rotinas viram alerta e relatório para a liderança.</p>' +
+        '<p class="gx-actions"><a class="gx-btn gx-btn-ghost" href="/tecnologia">Voltar à tecnologia</a></p>' +
       "</div></section>" +
       foot()
     );
@@ -457,7 +469,7 @@
         '<div class="gx-hero-veil" aria-hidden="true"></div>' +
         '<div class="gx-sobre-copy">' +
           kicker("Nossa História") +
-          "<h1>De estagiário a CEO de uma das maiores holdings de franquias do Brasil.</h1>" +
+          "<h1>De Brasília para uma operação de duas marcas.</h1>" +
           '<p class="gx-lead">A trajetória do Grupo Alvim começa em Brasília e segue pela operação de Burger King e Popeyes.</p>' +
         "</div>" +
       "</section>" +
@@ -467,7 +479,7 @@
           kicker("Origem") +
           "<h2>Uma família, um padrão de excelência.</h2>" +
           "<p>A família Alvim deixou o Rio de Janeiro e se instalou em Brasília. Os cinco filhos construíram uma rede de perfumarias que virou referência na capital.</p>" +
-          "<p>Felipe Alvim começou pelos eventos e pelo negócio da família. Em 2008, o sonho do fast food virou empresa.</p>" +
+          "<p>A trajetória começou nos eventos e no negócio da família. Em 2008, o sonho do fast food virou empresa.</p>" +
         "</div>" +
       "</div></section>" +
       '<section class="gx-section is-alt"><div class="gx-wrap">' +
@@ -475,7 +487,7 @@
         "<h2>A trajetória.</h2>" +
         '<ol class="gx-line">' +
           "<li><b>Antes</b><p>A família sai do Rio e se instala em Brasília. Os cinco filhos constroem uma rede de perfumarias que vira referência na capital.</p></li>" +
-          "<li><b>2001</b><p>Felipe Alvim começa pelos eventos e pelo negócio da família. O sonho, desde criança, era o fast food.</p></li>" +
+          "<li><b>2001</b><p>Os primeiros passos foram nos eventos e no negócio da família. O sonho era o fast food.</p></li>" +
           "<li><b>2007</b><p>A expansão no mercado de franquias já estava sendo preparada.</p></li>" +
           "<li><b>2008</b><p>O sonho vira empresa. Uma pizzaria e, em seguida, as primeiras franquias de fast food.</p></li>" +
           "<li><b>Agora</b><p>Burger King e Popeyes no Distrito Federal, em Goiás e em Minas. Taquari acabou de abrir. Trindade ainda vai.</p></li>" +
@@ -568,20 +580,17 @@
     menu.setAttribute("aria-expanded", open ? "true" : "false");
   });
 
+  var lastScrollY = window.scrollY;
   function onScroll() {
     header.classList.toggle("is-scrolled", window.scrollY > 8);
-    if (!drawer.hasAttribute("hidden")) {
+    if (Math.abs(window.scrollY - lastScrollY) > 24 && !drawer.hasAttribute("hidden")) {
       drawer.setAttribute("hidden", "");
       menu.setAttribute("aria-expanded", "false");
     }
+    lastScrollY = window.scrollY;
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-
-  if (!reduce && window.Lenis && window.innerWidth >= 960 && view !== "lojas" && view !== "home") {
-    var lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: false, autoRaf: true });
-    lenis.on("scroll", onScroll);
-  }
 
   if (view === "lojas") mountStores(page);
   if (view === "home" || view === "historia") fitHeroPhoto(page);
@@ -600,7 +609,7 @@
         var item = modules.filter(function (entry) { return entry[0] === tab.getAttribute("data-module"); })[0];
         if (!item) return;
         tabs.forEach(function (other) { other.setAttribute("aria-selected", other === tab ? "true" : "false"); });
-        panel.innerHTML = '<p class="gx-kicker">Módulo</p><h3>' + item[1] + "</h3><p>" + item[2] + '</p><p class="mx-scope">Desenvolvido para as operações Burger King administradas pelo Grupo Alvim.</p>';
+        panel.innerHTML = '<p class="gx-kicker">Etapa</p><h3>' + item[1] + "</h3><p>" + item[2] + '</p><p class="mx-scope">Feito para as operações Burger King administradas pelo Grupo Alvim.</p>';
       });
     });
   }

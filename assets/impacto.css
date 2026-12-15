@@ -534,7 +534,8 @@
   .gx-cinema-shot img,
   .gx-meter-line::after,
   .gx-scrollhint i,
-  .gx p.gx-scrollnum-value {
+  .gx p.gx-scrollnum-value,
+  .gx-vision-frame i {
     animation: none !important;
     transform: none;
   }
@@ -545,5 +546,235 @@
 
   .gx-meter-line::after {
     transform: scaleX(1);
+  }
+}
+
+body.gx-on {
+  overflow-x: clip;
+}
+
+body.gx-on .gx,
+body.gx-on .gx p,
+body.gx-on .gx a,
+body.gx-on .gx span,
+body.gx-on .gx li,
+body.gx-on .gx button,
+body.gx-on .gx label,
+body.gx-on .gx input,
+body.gx-on .gx textarea,
+body.gx-on .gx dt,
+body.gx-on .gx dd {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
+}
+
+body.gx-on .gx h1,
+body.gx-on .gx h2,
+body.gx-on .gx h3,
+body.gx-on .gx h1 em,
+body.gx-on .gx h2 em,
+body.gx-on .gx .gx-meter-value,
+body.gx-on .gx .gx-meter-currency,
+body.gx-on .gx p.gx-scrollnum-value,
+body.gx-on .gx .gx-stats dd,
+body.gx-on .gx .gx-line b,
+body.gx-on .gx .gx-territory b,
+body.gx-on .gx .gx-territory h3,
+body.gx-on .gx .gx-flow b {
+  font-family: Syne, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+}
+
+.gx-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.gx-cinema-copy {
+  z-index: 3;
+}
+
+html.gx-motion .gx-cinema-shot img {
+  animation: none;
+}
+
+.gx-tech {
+  border-top: 1px solid var(--gx-line);
+  background:
+    radial-gradient(circle at 80% 0%, rgba(255, 90, 31, 0.12), transparent 32%),
+    #090806;
+}
+
+.gx-tech-band {
+  padding: 5.2rem 0 0.4rem;
+}
+
+.gx-tech-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding-top: 1.8rem;
+  padding-bottom: 4.5rem;
+}
+
+.gx-tech-card {
+  padding: 1.4rem 1.3rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.gx .gx-tech-card h3 {
+  margin: 0.7rem 0 0;
+  font-size: clamp(1.45rem, 2vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.gx .gx-tech-card > p {
+  max-width: 38rem;
+  margin: 0.75rem 0 0;
+  color: rgba(247, 242, 234, 0.78);
+}
+
+.gx-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 1.3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gx-flow li {
+  min-height: 6.4rem;
+  padding: 0.85rem 0.75rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(9, 8, 6, 0.45);
+}
+
+.gx .gx-flow b {
+  display: block;
+  color: #ff5a1f;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.gx .gx-flow span {
+  display: block;
+  margin-top: 0.55rem;
+  color: #f7f2ea;
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.gx-form input,
+.gx-form textarea {
+  background: #161412 !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #f7f2ea !important;
+}
+
+.gx-vision-frame {
+  position: relative;
+  height: 168px;
+  margin-top: 1.1rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255, 90, 31, 0.2), transparent 28%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 42px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 42px),
+    #100e0c;
+}
+
+.gx-vision-frame span {
+  position: absolute;
+  border: 1px solid rgba(255, 194, 161, 0.7);
+}
+
+.gx-vision-frame span:nth-child(1) { left: 16%; top: 22%; width: 22%; height: 38%; }
+.gx-vision-frame span:nth-child(2) { left: 46%; top: 30%; width: 18%; height: 46%; }
+.gx-vision-frame span:nth-child(3) { left: 70%; top: 18%; width: 14%; height: 28%; }
+
+.gx-vision-frame i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 90, 31, 0.9);
+  box-shadow: 0 0 16px rgba(255, 90, 31, 0.8);
+  animation: gx-scan 3.8s linear infinite;
+}
+
+@keyframes gx-scan {
+  from { top: 8%; }
+  to { top: 88%; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gx-tech-card,
+  .gx-flow li,
+  .gx-territory article {
+    transition: transform 0.35s ease, border-color 0.35s ease;
+  }
+
+  .gx-flow li:hover,
+  .gx-tech-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 90, 31, 0.55);
+  }
+}
+
+@media (max-width: 1040px) {
+  .gx-drawer:not([hidden]) {
+    position: absolute;
+    z-index: 50;
+    top: 100%;
+    left: 0.75rem;
+    right: 0.75rem;
+    margin: 0;
+    max-height: min(70svh, 520px);
+    overflow: auto;
+    background: #0c0b09;
+  }
+
+  .gx-bar {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 860px) {
+  .gx-tech-grid,
+  .gx-flow {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gx-tech-band {
+    padding-top: 3.4rem;
+  }
+
+  .gx-tech-grid {
+    padding-bottom: 2.8rem;
+  }
+
+  .gx-flow li {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .gx-tech-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gx-vision-frame i {
+    animation: none;
+    top: 46%;
   }
 }
