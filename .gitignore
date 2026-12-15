@@ -1,3 +1,8 @@
 node_modules/
 .env
 .DS_Store
+
+# Cópias do experimento em Vite. O site publicado por node server.js
+# usa a raiz e a pasta assets/. Continuam no histórico do git.
+dist/
+public/
