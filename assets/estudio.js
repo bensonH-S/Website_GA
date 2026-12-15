@@ -898,10 +898,10 @@
       if (window.L) return done();
       var css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+      css.href = "/assets/vendor/leaflet/leaflet.css";
       document.head.appendChild(css);
       var script = document.createElement("script");
-      script.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+      script.src = "/assets/vendor/leaflet/leaflet.js";
       script.onload = done;
       document.head.appendChild(script);
     }
