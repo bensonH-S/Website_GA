@@ -22,7 +22,9 @@ app.use(
           filePath.endsWith("site-custom.css") ||
           filePath.endsWith("overrides.css") ||
           filePath.endsWith("typography-responsive.css") ||
-          filePath.endsWith("legal.css")
+          filePath.endsWith("legal.css") ||
+          filePath.endsWith("impact.css") ||
+          filePath.endsWith("estudio.css")
         ) {
           res.setHeader("Cache-Control", "no-cache");
         }
@@ -32,7 +34,9 @@ app.use(
           filePath.endsWith("index-CgtScmUm.js") ||
           filePath.endsWith("site-scroll.js") ||
           filePath.endsWith("site-mobile.js") ||
-          filePath.endsWith("cookies.js")
+          filePath.endsWith("cookies.js") ||
+          filePath.endsWith("impact.js") ||
+          filePath.endsWith("estudio.js")
         ) {
           res.setHeader("Cache-Control", "no-cache");
         }
@@ -40,6 +44,10 @@ app.use(
     },
   })
 );
+
+app.get("/franqueado", (_req, res) => {
+  res.redirect(302, "/");
+});
 
 app.use(
   express.static(rootDir, {
@@ -98,14 +106,12 @@ app.post("/api/contact", async (req, res) => {
       `"Site Grupo Alvim" <${process.env.SMTP_USER}>`;
 
     const lines = [
-      "Nova mensagem do formulário Seja um investidor",
+      "Nova mensagem do site institucional",
       "",
       `Nome: ${String(name).trim()}`,
       `E-mail: ${String(email).trim()}`,
       `Telefone: ${String(phone).trim()}`,
       `Cidade: ${city?.trim() || "—"}`,
-      `Investimento: ${investment?.trim() || "—"}`,
-      `Experiência: ${experience?.trim() || "—"}`,
       "",
       "Mensagem:",
       message?.trim() || "—",
@@ -132,12 +138,21 @@ app.get("/", (_req, res) => {
   res.sendFile(path.join(rootDir, "index.html"));
 });
 
-app.get("/sobre", (_req, res) => {
-  res.sendFile(path.join(rootDir, "index.html"));
-});
-
-app.get("/franqueado", (_req, res) => {
-  res.sendFile(path.join(rootDir, "index.html"));
+[
+  "/sobre",
+  "/holding",
+  "/infraestrutura",
+  "/operacoes",
+  "/tecnologia",
+  "/meridian",
+  "/tyron",
+  "/historia",
+  "/contato",
+  "/lojas",
+].forEach((route) => {
+  app.get(route, (_req, res) => {
+    res.sendFile(path.join(rootDir, "index.html"));
+  });
 });
 
 app.listen(PORT, () => {

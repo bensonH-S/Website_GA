@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Grupo Alvim Fast Food Holding</title>
-    <meta name="description" content="Grupo Alvim: especialistas em operar franquias de fast food que geram grandes experiências. Mais de 20 restaurantes no Brasil.">
+    <title>Grupo Alvim | Holding empresarial</title>
+    <meta name="description" content="Holding empresarial que integra operações de grande escala, infraestrutura própria e tecnologia desenvolvida para a gestão.">
     <link rel="canonical" href="https://www.grupoalvim.com.br/" />
     <meta property="og:url" content="https://www.grupoalvim.com.br/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Grupo Alvim Fast Food Holding">
-    <meta name="twitter:title" content="Grupo Alvim Fast Food Holding">
-    <meta property="og:description" content="Grupo Alvim: especialistas em operar franquias de fast food que geram grandes experiências. Mais de 20 restaurantes no Brasil.">
-    <meta name="twitter:description" content="Grupo Alvim: especialistas em operar franquias de fast food que geram grandes experiências. Mais de 20 restaurantes no Brasil.">
+    <meta property="og:title" content="Grupo Alvim | Holding empresarial">
+    <meta name="twitter:title" content="Grupo Alvim | Holding empresarial">
+    <meta property="og:description" content="Holding empresarial que integra operações de grande escala, infraestrutura própria e tecnologia desenvolvida para a gestão.">
+    <meta name="twitter:description" content="Holding empresarial que integra operações de grande escala, infraestrutura própria e tecnologia desenvolvida para a gestão.">
     <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/png" href="/assets/Logo_Icon.png" />
     <link rel="apple-touch-icon" href="/assets/Logo_Icon.png" />
@@ -20,9 +20,34 @@
     <link rel="stylesheet" href="/assets/typography-responsive.css">
     <link rel="stylesheet" href="/assets/overrides.css">
     <link rel="stylesheet" href="/assets/cookies.css">
+    <link rel="stylesheet" href="/assets/impact.css?v=1">
+    <link rel="stylesheet" href="/assets/vendor/lenis.css">
+    <link rel="stylesheet" href="/assets/estudio.css?v=110">
+    <script>
+      (function () {
+        var path = location.pathname.replace(/\/$/, "") || "/";
+        if (path === "/franqueado") {
+          location.replace("/");
+          return;
+        }
+        if (path === "/lojas") {
+          history.replaceState(null, "", "/?pagina=lojas");
+          path = "/";
+        }
+        var pages = ["/", "/holding", "/infraestrutura", "/operacoes", "/tecnologia", "/meridian", "/tyron", "/historia", "/sobre", "/contato"];
+        if (pages.indexOf(path) === -1) return;
+        var lojas = new URLSearchParams(location.search).get("pagina") === "lojas";
+        document.documentElement.classList.add(lojas ? "gx-boot-map" : "gx-boot");
+      })();
+    </script>
     <script type="module" crossorigin src="/assets/index-CgtScmUm.js"></script>
     <script src="/assets/site-scroll.js"></script>
     <script src="/assets/site-mobile.js"></script>
+    <script src="/assets/impact.js?v=1" defer></script>
+    <script src="/assets/vendor/gsap.min.js" defer></script>
+    <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="/assets/vendor/lenis.min.js" defer></script>
+    <script src="/assets/estudio.js?v=87" defer></script>
   </head>
   <body>
     <div id="root"></div>
